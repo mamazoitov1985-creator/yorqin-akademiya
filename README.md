@@ -1,4 +1,4 @@
-# Yorqin Akademiya — Telegram Mini App
+# Panda — Telegram Mini App
 
 Matematika va ingliz tili uchun Ibrat akademiyasi uslubidagi yorqin rangli **Telegram Mini App**!
 
@@ -25,12 +25,12 @@ Telegram Mini App faqat **HTTPS** manzillarini ochadi. `yorqin-akademiya-tma` pa
 3. **Menu tugmasi orqali ochish (eng osoni):**
    - `/setmenubutton` yuboring → botni tanlang.
    - 1-qadamda olgan **HTTPS** manzilni yuboring.
-   - Tugma nomini yozing: `Akademiya`.
-4. **Yoki alohida havola (`t.me/bot/yorqin`) yaratish:**
+   - Tugma nomini yozing: `Panda`.
+4. **Yoki alohida havola (`t.me/bot/panda`) yaratish:**
    - `/newapp` yuboring → botni tanlang.
-   - Nom: `Yorqin Akademiya`, qisqa tavsif va 640×360 rasm yuklang.
+   - Nom: `Panda`, qisqa tavsif va 640×360 rasm yuklang.
    - **Web App URL** ga **HTTPS** manzilni yuboring.
-   - Qisqa nom kiriting (masalan: `yorqin`).
+   - Qisqa nom kiriting (masalan: `panda`).
 
 ### 3. Telegram'da ochish
-O'z botingizga kiring → `/start` bosing → chap pastdagi **Akademiya** tugmasini (yoki `https://t.me/sizning_bot/yorqin` havolasini) bosing!
+O'z botingizga kiring → `/start` bosing → chap pastdagi **Panda** tugmasini (yoki `https://t.me/sizning_bot/panda` havolasini) bosing!

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
-  <title>Yorqin Akademiya — Matematika va Ingliz tili</title>
+  <title>Panda — Matematika va Ingliz tili</title>
   <!-- Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <!-- Public Tailwind CSS CDN -->
@@ -354,8 +354,8 @@
       <div class="flex items-center gap-3 px-2 py-2 mb-1">
         <div id="sidebar-mascot" class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shrink-0" style="background: linear-gradient(135deg, #FACC15 0%, #FF7A00 100%);"></div>
         <div class="min-w-0">
-          <div class="text-lg font-black tracking-tight text-slate-900 leading-tight">Yorqin</div>
-          <div class="text-xs font-extrabold tracking-wide uppercase" style="color: var(--ya-primary-dark);">Akademiya</div>
+          <div class="text-xl font-black tracking-tight text-slate-900 leading-tight">Panda</div>
+          <div class="text-xs font-extrabold tracking-wide uppercase" style="color: var(--ya-primary-dark);">Mat &amp; Ingliz</div>
         </div>
       </div>
 
@@ -521,7 +521,7 @@
   <!-- Full-Screen Exit Confirm Modal -->
   <div id="exit-confirm-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
     <div class="w-full max-w-xs bg-white rounded-3xl p-6 text-center shadow-2xl border-4 border-amber-200 pop-in">
-      <div class="text-4xl mb-2">🦉</div>
+      <div class="text-4xl mb-2">🐼</div>
       <h3 class="text-lg font-black text-slate-900 mb-1">Darsdan chiqasizmi?</h3>
       <p class="text-xs font-semibold text-slate-500 mb-5">Hozirgi urinish natijasi saqlanmaydi. Bir oz qoldi!</p>
       <div class="flex flex-col gap-2">
@@ -652,21 +652,30 @@
     // 2. MASCOT & SVG ICONS
     // =========================================================
     const MASCOT_SVG = `
-      <svg viewBox="0 0 64 64" class="w-full h-full p-1" fill="none">
-        <ellipse cx="32" cy="36" rx="22" ry="22" fill="#FFFFFF" fill-opacity="0.96"/>
-        <path d="M14 20 L20 9 L28 19 Z" fill="#FFFBEB"/>
-        <path d="M50 20 L44 9 L36 19 Z" fill="#FFFBEB"/>
-        <circle cx="24" cy="31" r="8" fill="#0F172A"/>
-        <circle cx="40" cy="31" r="8" fill="#0F172A"/>
-        <circle cx="24" cy="31" r="5" fill="#FFFFFF"/>
-        <circle cx="40" cy="31" r="5" fill="#FFFFFF"/>
-        <circle cx="25.5" cy="30.5" r="2.7" fill="#0F172A"/>
-        <circle cx="41.5" cy="30.5" r="2.7" fill="#0F172A"/>
-        <circle cx="26.5" cy="29.3" r="1.1" fill="#FFFFFF"/>
-        <circle cx="42.5" cy="29.3" r="1.1" fill="#FFFFFF"/>
-        <path d="M27 40 L37 40 L32 48 Z" fill="#FF7A00"/>
-        <ellipse cx="15" cy="40" rx="3.5" ry="2" fill="#FDA4AF" fill-opacity="0.7"/>
-        <ellipse cx="49" cy="40" rx="3.5" ry="2" fill="#FDA4AF" fill-opacity="0.7"/>
+      <svg viewBox="0 0 64 64" class="w-full h-full p-0.5" fill="none">
+        <!-- Ears -->
+        <circle cx="15" cy="17" r="9" fill="#1E293B"/>
+        <circle cx="49" cy="17" r="9" fill="#1E293B"/>
+        <circle cx="15" cy="17" r="4.5" fill="#475569"/>
+        <circle cx="49" cy="17" r="4.5" fill="#475569"/>
+        <!-- Head -->
+        <ellipse cx="32" cy="35" rx="23" ry="20.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+        <!-- Eye patches -->
+        <ellipse cx="22.5" cy="33" rx="7.5" ry="6.2" transform="rotate(-14 22.5 33)" fill="#1E293B"/>
+        <ellipse cx="41.5" cy="33" rx="7.5" ry="6.2" transform="rotate(14 41.5 33)" fill="#1E293B"/>
+        <!-- Eyes -->
+        <circle cx="23.5" cy="32.5" r="3.4" fill="#FFFFFF"/>
+        <circle cx="40.5" cy="32.5" r="3.4" fill="#FFFFFF"/>
+        <circle cx="24" cy="32.5" r="1.9" fill="#0F172A"/>
+        <circle cx="40" cy="32.5" r="1.9" fill="#0F172A"/>
+        <circle cx="24.8" cy="31.5" r="0.9" fill="#FFFFFF"/>
+        <circle cx="40.8" cy="31.5" r="0.9" fill="#FFFFFF"/>
+        <!-- Rosy cheeks -->
+        <ellipse cx="14.5" cy="40.5" rx="3.8" ry="2.2" fill="#FDA4AF" fill-opacity="0.75"/>
+        <ellipse cx="49.5" cy="40.5" rx="3.8" ry="2.2" fill="#FDA4AF" fill-opacity="0.75"/>
+        <!-- Nose & happy smile -->
+        <ellipse cx="32" cy="40" rx="3.6" ry="2.6" fill="#1E293B"/>
+        <path d="M26.5 44.5 Q32 49.5 37.5 44.5" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
       </svg>
     `;
 
@@ -1079,7 +1088,7 @@
     const LEAGUE_PEERS = [
       { id: 'p1', name: 'Aziza Karimova',    avatar: '🦊', badge: '👑', mathXp: 640, engXp: 580, likes: 24, city: 'Toshkent' },
       { id: 'p2', name: 'Sardor Toshmatov',  avatar: '🐯', badge: '🚀', mathXp: 590, engXp: 460, likes: 19, city: 'Samarqand' },
-      { id: 'p3', name: 'Madina Rustamova',  avatar: '🐼', badge: '💎', mathXp: 430, engXp: 620, likes: 31, city: "Farg'ona" },
+      { id: 'p3', name: 'Madina Rustamova',  avatar: '🐨', badge: '💎', mathXp: 430, engXp: 620, likes: 31, city: "Farg'ona" },
       { id: 'p4', name: 'Javohir Alimov',    avatar: '🦁', badge: '✨', mathXp: 380, engXp: 340, likes: 14, city: 'Buxoro' },
       { id: 'p5', name: 'Dilnoza Qodirova',  avatar: '🐰', badge: '✨', mathXp: 290, engXp: 410, likes: 16, city: 'Andijon' },
       { id: 'p6', name: 'Bekzod Ergashev',   avatar: '🐻', badge: '✨', mathXp: 210, engXp: 190, likes: 9,  city: 'Namangan' },
@@ -1103,7 +1112,7 @@
     const STORAGE_KEY = 'yorqin_akademiya_state_v1';
     const DEFAULT_STATE = {
       name: "Azizbek (Siz)",
-      avatar: '🦉',
+      avatar: '🐼',
       subject: 'math',
       tab: 'missions',
       leagueTab: 'total',
@@ -3008,7 +3017,7 @@
       const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 100;
       const doneTotal = Object.keys(state.completed).length;
       const myBadge = SHOP_ITEMS.badges.find(b => b.id === state.badge);
-      const avatars = ['🦉', '🦊', '🐼', '🐯', '🦁', '🚀', '🦄', '🐸'];
+      const avatars = ['🐼', '🦊', '🐯', '🦁', '🦉', '🚀', '🦄', '🐸'];
       const dayLabels = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
 
       root.innerHTML = `
