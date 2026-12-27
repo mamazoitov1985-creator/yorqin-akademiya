@@ -1086,15 +1086,6 @@
       ]
     };
 
-    const LEAGUE_PEERS = [
-      { id: 'p1', name: 'Aziza Karimova',    avatar: '🦊', badge: '👑', mathXp: 640, engXp: 580, likes: 24, city: 'Toshkent' },
-      { id: 'p2', name: 'Sardor Toshmatov',  avatar: '🐯', badge: '🚀', mathXp: 590, engXp: 460, likes: 19, city: 'Samarqand' },
-      { id: 'p3', name: 'Madina Rustamova',  avatar: '🐼', badge: '💎', mathXp: 430, engXp: 620, likes: 31, city: "Farg'ona" },
-      { id: 'p4', name: 'Javohir Alimov',    avatar: '🦁', badge: '✨', mathXp: 380, engXp: 340, likes: 14, city: 'Buxoro' },
-      { id: 'p5', name: 'Dilnoza Qodirova',  avatar: '🐰', badge: '✨', mathXp: 290, engXp: 410, likes: 16, city: 'Andijon' },
-      { id: 'p6', name: 'Bekzod Ergashev',   avatar: '🐻', badge: '✨', mathXp: 210, engXp: 190, likes: 9,  city: 'Namangan' },
-      { id: 'p7', name: 'Sevara Xasanova',   avatar: '🦄', badge: '✨', mathXp: 145, engXp: 255, likes: 12, city: 'Xorazm' }
-    ];
 
     const ACHIEVEMENTS = [
       { id: 'first',   icon: '🌱', title: 'Birinchi qadam',   desc: '1 ta missiyani yakunlang',         check: s => Object.keys(s.completed).length >= 1 },
@@ -1599,6 +1590,8 @@
       const topics = [
         ["Karra jadvali", '×', '#F97316', () => { const a = rnd(2, 9), b = rnd(2, 9); return make(`${a} × ${b} = ?`, a * b, nums(a * b, [a, b]), "Jadvalni eslang."); }],
         ["3 xonali sonlarni qo'shish va ayirish", '±', '#0EA5E9', i => { let a = rnd(100, 999), b = rnd(100, 999); if (i % 2 && a < b) [a, b] = [b, a]; const v = i % 2 ? a - b : a + b; return make(`${a} ${i % 2 ? '−' : '+'} ${b} = ?`, v, nums(v, [10, 100, 1]), "Xona birliklari bo'yicha hisoblang."); }],
+        ["2 xonali sonlarni ko'paytirish", '××', '#DB2777', () => { const a = rnd(11, 99), b = rnd(11, 99); return make(`${a} × ${b} = ?`, a * b, nums(a * b, [10, a, b]), "O'nlik va birlikka ajratib ko'paytiring."); }, 8],
+        ["3 va 4 xonali sonlarni bo'lish", '÷', '#4F46E5', i => { const d = rnd(2, 9), q = i % 2 ? rnd(Math.ceil(1000 / d), Math.floor(9999 / d)) : rnd(Math.ceil(100 / d), Math.floor(999 / d)); return make(`${d * q} ÷ ${d} = ?`, q, nums(q, [1, 10, 100]), "Yuqori xonadan boshlab bo'ling."); }, 9],
         ["Oddiy kasrlar", '½', '#10B981', i => frac(i, false)],
         ["Aralash kasrlar", '1½', '#F43F5E', i => frac(i, true)],
         ["Tenglamalar", 'x', '#8B5CF6', i => { const x = rnd(2, 25), a = rnd(2, 9), c = rnd(2, 30), k = i % 5;
@@ -1610,12 +1603,13 @@
           for (let j = 1; j < n; j++) { const v = m + rnd(-4, 4); list.push(v); sum += v; }
           list.push(n * m - sum); const q = make(list.join(';  '), m, nums(m, [1, 5]), "Yig'indini sonlar soniga bo'ling."); q.prompt = "O'rta arifmetigini toping:"; return q; }]
       ];
-      return topics.map(([title, sym, color, gen], t) => ({ title, sym, color, variants: [1, 2, 3].map(v => {
+      let pos = 0;
+      return topics.map(([title, sym, color, gen, key]) => { const t = key ? key - 1 : pos++; return { title, sym, color, variants: [1, 2, 3].map(v => {
         seed = (t + 1) * 7919 + v * 104729;
         const list = [], seen = new Set();
         for (let i = 0; list.length < 10; ) { const q = gen(i); if (!seen.has(q.expr)) { seen.add(q.expr); list.push(q); i++; } }
         return { id: `b${t + 1}v${v}`, title: `${title}, ${v}-variant`, desc: '10 ta misol', icon: sym, tags: ['Test'], xp: 40, stars: 15, free: true, exercises: list };
-      }) }));
+      }) }; });
     })();
     CURRICULUM.math.units.push({ id: 'begin', title: 'Boshlovchilar', subtitle: '', gradient: '', missions: BEGIN.flatMap(t => t.variants) });
 
@@ -1639,6 +1633,7 @@
           <button class="${pm ? '' : 'on'}" onclick="setMathLevel('begin')">Boshlovchilar</button>
           <button class="${pm ? 'on' : ''}" onclick="setMathLevel('pm')">Prezident maktabi</button></div>
         <div class="font-extrabold text-sm text-slate-600 mb-3">Bugun: ${state.todayXp} / ${state.dailyGoal} XP</div>
+        ${getMistakes().length ? `<button onclick="startMistakes()" class="btn-3d btn-pink w-full py-3 rounded-2xl font-black mb-4">Xatolar ustida ishlash (${getMistakes().length})</button>` : ''}
         <div class="grid sm:grid-cols-2 gap-x-4">${body}</div>`;
     }
 
@@ -1854,7 +1849,10 @@
     function startMission(missionId) {
       closeMissionModal();
       const m = getMissionById(state.subject, missionId);
-      if (!m) return;
+      if (m) beginMission(m);
+    }
+
+    function beginMission(m) {
       if (state.hearts <= 0 && !m.free) {
         openHeartsInfo();
         return;
@@ -2015,7 +2013,7 @@
 
     function drawExerciseBody(ex) {
       const body = document.getElementById('lesson-body');
-      const stepLabel = `<div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color: var(--ya-primary-dark);">${escapeHtml(lesson.mission.title)} • ${lesson.index + 1}/${lesson.mission.exercises.length}</div>`;
+      const stepLabel = `<div class="text-xs font-extrabold uppercase tracking-wider mb-1" style="color: var(--ya-primary-dark);">${escapeHtml(lesson.mission.title)} • ${lesson.index + 1}/${lesson.mission.exercises.length} <span id="live-time" class="float-right">⏱ ${clock(Math.round((Date.now() - lesson.startTime) / 1000))}</span></div>`;
       const hintBtn = ex.hint ? `
         <div class="mt-4 flex flex-col items-center">
           <button onclick="toggleLessonHint()" class="px-3.5 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border-2 border-amber-200 text-amber-700 font-extrabold text-xs cursor-pointer">
@@ -2426,6 +2424,7 @@
       state.totalAnswered++;
       lesson.phase = 'feedback';
       lesson.lastCorrect = ok;
+      keepMistake(ex, !ok);
 
       if (ok) {
         sfx.correct();
@@ -2488,6 +2487,13 @@
       syncChrome();
 
       const secs = Math.max(5, Math.round((Date.now() - lesson.startTime) / 1000));
+      if (!lesson.mission.practice) {
+        state.scores = state.scores || {};
+        const old = state.scores[lesson.mission.id];
+        if (!old || acc > old.p || (acc === old.p && secs < old.t)) state.scores[lesson.mission.id] = { p: acc, t: secs };
+        saveState();
+        sendResult({ type: 'score', uid: userId(), name: state.name, avatar: state.avatar, ...totals() });
+      } else delete state.completed[lesson.mission.id];
       sendResult({
         name: state.name, tgId: tgUser?.id || '', subject: CURRICULUM[lesson.subject].name,
         mission: lesson.mission.title, acc, correct: lesson.total - lesson.wrong, total: lesson.total,
@@ -2986,116 +2992,94 @@
     // =========================================================
     // 12. TAB 3: REYTING (HAMJAMIYAT VA HAFTALIK LIGA)
     // =========================================================
-    function buildLeagueList(filter) {
-      const myBadgeObj = SHOP_ITEMS.badges.find(b => b.id === state.badge);
-      const list = LEAGUE_PEERS.map(p => ({
-        ...p,
-        isMe: false,
-        score: filter === 'math' ? p.mathXp : (filter === 'english' ? p.engXp : p.mathXp + p.engXp)
-      }));
-      list.push({
-        id: 'me',
-        name: state.name,
-        avatar: state.avatar,
-        badge: myBadgeObj ? myBadgeObj.icon : '✨',
-        isMe: true,
-        city: "O'zbekiston",
-        likes: state.likedPeers['me'] ? 5 : 4,
-        score: filter === 'math' ? state.mathXp : (filter === 'english' ? state.engXp : state.xp)
-      });
-      return list.sort((a, b) => b.score - a.score);
+    function buildLeagueList() {
+      const me = { id: 'me', isMe: true, name: state.name, avatar: state.avatar, badge: '', ...totals() };
+      const others = leagueData.filter(x => !x.me).map((x, i) => ({ id: 'p' + i, isMe: false, badge: '', ...x }));
+      return [...others, me].map(x => ({ ...x, score: x.points, city: '', mathXp: 0, engXp: 0, likes: 0 }))
+        .sort((a, b) => b.points - a.points || a.time - b.time);
+    }
+    const clock = sec => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+    function totals() {
+      const v = Object.values(state.scores || {});
+      return { points: v.reduce((a, x) => a + x.p, 0), time: v.reduce((a, x) => a + x.t, 0) };
+    }
+    let leagueData = [], leagueNote = '';
+    async function loadLeague() {
+      if (!RESULTS_URL) { leagueNote = "Umumiy reyting hali ulanmagan. Hozircha faqat sizning natijangiz."; return; }
+      try {
+        if (totals().points) sendResult({ type: 'score', uid: userId(), name: state.name, avatar: state.avatar, ...totals() });
+        await flushing;
+        const res = await fetch(RESULTS_URL + '?uid=' + encodeURIComponent(userId()));
+        leagueData = await res.json(); leagueNote = '';
+      } catch (e) { leagueNote = "Reytingni yuklab bo'lmadi. Internetni tekshiring."; }
+      if (state.tab === 'league') drawLeague(document.getElementById('tab-content'));
+    }
+    function renderLeagueTab(root) { loadLeague(); drawLeague(root); }
+    function drawLeague(root) {
+      const list = buildLeagueList();
+      const pod = [1, 0, 2].map(i => list[i] ? `<div class="flex-1 text-center min-w-0"><div class="text-3xl">${escapeHtml(list[i].avatar)}</div><div class="font-black text-sm truncate">${escapeHtml(list[i].name)}</div>
+        <div class="rounded-t-2xl font-black text-2xl flex items-start justify-center pt-2 ${['h-24 bg-yellow-300', 'h-16 bg-slate-300', 'h-12 bg-orange-300'][i]}">${i + 1}</div></div>` : '<div class="flex-1"></div>').join('');
+      const topics = BEGIN.map(t => [t.title, t.variants.reduce((a, m) => a + ((state.scores || {})[m.id]?.p || 0), 0)]);
+      root.innerHTML = `${leagueNote ? `<div class="ya-card p-3 mb-4 text-sm font-bold text-amber-700">${leagueNote}</div>` : ''}
+        <div class="flex items-end gap-2 mb-4">${pod}</div>
+        <div class="ya-card p-2 mb-4">${list.map((x, i) => `<div class="flex items-center gap-3 p-2 rounded-2xl ${x.isMe ? 'bg-yellow-100' : ''}">
+          <b class="w-7 text-center">${i + 1}</b><span class="text-2xl">${escapeHtml(x.avatar)}</span><span class="flex-1 min-w-0 truncate font-extrabold">${escapeHtml(x.name)}</span>
+          <span class="text-right font-black">${x.points} ball<br><small class="text-slate-500">${clock(x.time)}</small></span></div>`).join('')}</div>
+        <div class="ya-card p-4"><h3 class="font-black mb-2">Mavzular bo'yicha ballaringiz</h3>${topics.map(([n, v]) => `<div class="flex justify-between gap-3 py-1 font-bold text-sm"><span>${escapeHtml(n)}</span><span>${v} / 300</span></div>`).join('')}</div>`;
     }
 
-    function renderLeagueTab(root) {
-      const filter = state.leagueTab || 'total';
-      const list = buildLeagueList(filter);
-      const top3 = list.slice(0, 3);
-      const rest = list.slice(3);
-
-      root.innerHTML = `
-        <!-- League Switcher -->
-        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-5">
-          ${[
-            { id: 'total', label: '🏆 Umumiy Liga' },
-            { id: 'math', label: '🧮 Matematika' },
-            { id: 'english', label: '🇬🇧 Ingliz tili' }
-          ].map(t => `
-            <button onclick="state.leagueTab='${t.id}'; sfx.click(); saveState(); render();" class="btn-3d px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-black whitespace-nowrap shrink-0 ${filter === t.id ? 'btn-primary' : 'btn-neutral'}">
-              ${t.label}
-            </button>
-          `).join('')}
-        </div>
-
-        <!-- Top 3 Podium -->
-        <div class="rounded-3xl p-5 sm:p-6 mb-6 text-white shadow-lg relative overflow-hidden" style="background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 100%);">
-          <div class="text-center mb-4">
-            <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">Haftalik chempionlar</div>
-            <h2 class="text-xl font-black">Oltin uchlik podiumi ✨</h2>
-          </div>
-          <div class="grid grid-cols-3 gap-2 sm:gap-4 items-end max-w-lg mx-auto">
-            <!-- #2 -->
-            <div class="flex flex-col items-center">
-              <div class="text-2xl mb-1">🥈</div>
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-md border-4 border-slate-200 mb-2">${top3[1].avatar}</div>
-              <div class="text-xs font-black truncate max-w-full">${escapeHtml(top3[1].name.split(' ')[0])}</div>
-              <div class="text-xs font-bold opacity-95 mb-2">${top3[1].score} XP</div>
-              <div class="w-full h-16 rounded-t-2xl bg-slate-100 text-slate-600 border-t-4 border-white shadow-inner flex items-center justify-center text-2xl font-black">2</div>
-            </div>
-            <!-- #1 -->
-            <div class="flex flex-col items-center">
-              <div class="text-3xl mb-1 float-slow">👑</div>
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-amber-300 flex items-center justify-center text-4xl shadow-lg border-4 border-white mb-2">${top3[0].avatar}</div>
-              <div class="text-xs sm:text-sm font-black truncate max-w-full">${escapeHtml(top3[0].name.split(' ')[0])}</div>
-              <div class="text-xs font-bold text-amber-200 mb-2">${top3[0].score} XP</div>
-              <div class="w-full h-24 rounded-t-2xl bg-amber-400 text-amber-950 border-t-4 border-yellow-200 shadow-inner flex items-center justify-center text-3xl font-black">1</div>
-            </div>
-            <!-- #3 -->
-            <div class="flex flex-col items-center">
-              <div class="text-2xl mb-1">🥉</div>
-              <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white flex items-center justify-center text-3xl shadow-md border-4 border-orange-200 mb-2">${top3[2].avatar}</div>
-              <div class="text-xs font-black truncate max-w-full">${escapeHtml(top3[2].name.split(' ')[0])}</div>
-              <div class="text-xs font-bold opacity-95 mb-2">${top3[2].score} XP</div>
-              <div class="w-full h-12 rounded-t-2xl bg-orange-400 text-white border-t-4 border-orange-200 shadow-inner flex items-center justify-center text-2xl font-black">3</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Full List -->
-        <div class="ya-card p-3 sm:p-4 flex flex-col gap-2">
-          ${list.map((p, idx) => {
-            const liked = !!state.likedPeers[p.id];
-            const likeCount = p.likes + (liked && !p.isMe ? 1 : 0);
-            return `
-              <div class="flex items-center gap-3 p-3 rounded-2xl transition-colors ${p.isMe ? 'bg-amber-50 border-2 border-amber-300' : 'bg-slate-50/80 hover:bg-slate-100'}">
-                <div class="w-7 text-center font-black text-sm ${idx < 3 ? 'text-amber-500' : 'text-slate-400'}">${idx + 1}</div>
-                <div class="relative w-11 h-11 rounded-2xl bg-white border-2 border-slate-200 flex items-center justify-center text-2xl shrink-0">
-                  ${p.avatar}
-                  ${p.badge && p.badge !== '✨' ? `<span class="absolute -top-1.5 -right-1.5 text-xs">${p.badge}</span>` : ''}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <div class="text-sm font-black text-slate-900 truncate">${escapeHtml(p.name)} ${p.isMe ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-amber-200 text-amber-800 text-xs">Siz</span>' : ''}</div>
-                  <div class="text-xs font-bold text-slate-500">${escapeHtml(p.city)}</div>
-                </div>
-                <div class="text-sm font-black text-sky-600 tabular-nums shrink-0">${p.score} XP</div>
-                <button onclick="toggleLikePeer('${p.id}')" class="px-2.5 py-1.5 rounded-xl border-2 text-xs font-black flex items-center gap-1 cursor-pointer transition-all shrink-0 ${liked ? 'bg-rose-50 border-rose-300 text-rose-600' : 'bg-white border-slate-200 text-slate-500 hover:border-rose-200'}">
-                  <span>${liked ? '❤️' : '🤍'}</span><span>${likeCount}</span>
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
+    // ===== Ism va surat =====
+    function userId() {
+      if (tgUser?.id) return String(tgUser.id);
+      if (!state.uid) { state.uid = 'u' + Date.now() + Math.floor(Math.random() * 1e6); saveState(); }
+      return state.uid;
+    }
+    const getPhoto = () => { try { return localStorage.getItem('ya_photo') || ''; } catch (e) { return ''; } };
+    const photoImg = () => getPhoto().startsWith('data:image/') ? `<img src="${getPhoto()}" class="w-full h-full object-cover rounded-3xl" alt="">` : '';
+    function pickPhoto(input) {
+      const file = input.files[0]; if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'), m = Math.min(img.width, img.height); c.width = c.height = 160;
+        c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, 160, 160);
+        try { localStorage.setItem('ya_photo', c.toDataURL('image/jpeg', 0.8)); showToast("Surat saqlandi ✓"); } catch (e) { showToast("Surat saqlanmadi", 'red'); }
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(file);
+    }
+    function askName() {
+      const el = document.createElement('div');
+      el.id = 'welcome';
+      el.className = 'fixed inset-0 z-[100] flex items-center justify-center p-5 bg-slate-900';
+      el.innerHTML = `<div class="w-full max-w-sm bg-white rounded-3xl p-6 text-center border-b-8 border-yellow-400">
+        <h2 class="text-2xl font-black mb-1">Xush kelibsiz!</h2><p class="font-bold text-slate-500 mb-4">Ismingiz reytingda ko'rinadi.</p>
+        <input id="welcome-name" maxlength="24" placeholder="Ismingizni yozing" class="w-full border-2 border-slate-900 rounded-2xl p-3 font-black text-center mb-3">
+        <label class="block border-2 border-dashed border-slate-300 rounded-2xl p-3 font-extrabold mb-3">📷 Surat yuklash (ixtiyoriy)<input type="file" accept="image/*" class="hidden" onchange="pickPhoto(this)"></label>
+        <button onclick="saveName()" class="btn-3d btn-green w-full py-3 rounded-2xl font-black">Boshlash</button></div>`;
+      document.body.appendChild(el);
+      document.getElementById('welcome-name').value = tgUser?.first_name || (state.named ? state.name : '');
+    }
+    function saveName() {
+      const v = document.getElementById('welcome-name').value.trim().slice(0, 24);
+      if (v.length < 2) return showToast("Ismingizni yozing", 'amber');
+      state.name = v; state.named = true; saveState();
+      document.getElementById('welcome').remove(); render();
     }
 
-    function toggleLikePeer(id) {
-      sfx.pop();
-      state.likedPeers[id] = !state.likedPeers[id];
-      if (state.likedPeers[id]) showToast("Qo'llab-quvvatladingiz! 👏", 'orange');
-      saveState();
-      render();
+    // ===== Xatolar ustida ishlash =====
+    const getMistakes = () => { try { return JSON.parse(localStorage.getItem('ya_mistakes')) || []; } catch (e) { return []; } };
+    function keepMistake(ex, wrong) {
+      if (!ex.math) return;
+      const list = getMistakes().filter(x => x.expr !== ex.expr);
+      if (wrong) list.push(ex);
+      try { localStorage.setItem('ya_mistakes', JSON.stringify(list.slice(-30))); } catch (e) {}
+    }
+    function startMistakes() {
+      const list = getMistakes().slice(-10);
+      if (list.length) beginMission({ id: 'bfix', title: "Xatolar ustida ishlash", xp: 20, stars: 5, free: true, practice: true, exercises: list });
     }
 
-    // =========================================================
+        // =========================================================
     // 13. TAB 4: DO'KON (YULDUZLAR DO'KONI)
     // =========================================================
     function renderShopTab(root) {
@@ -3259,8 +3243,9 @@
         <div class="ya-card p-6 mb-5 flex flex-col sm:flex-row items-center gap-5">
           <div class="relative shrink-0">
             <div class="w-24 h-24 rounded-3xl flex items-center justify-center text-5xl shadow-lg border-4 border-white" style="background: linear-gradient(135deg, #FACC15 0%, #FF7A00 100%);">
-              ${state.avatar}
+              ${photoImg() || state.avatar}
             </div>
+            <button onclick="askName()" class="mt-2 text-xs font-black underline">Ism va surat</button>
             ${myBadge && myBadge.id !== 'none' ? `<div class="absolute -top-2 -right-2 w-9 h-9 rounded-full bg-white shadow border-2 border-amber-300 flex items-center justify-center text-xl">${myBadge.icon}</div>` : ''}
           </div>
           <div class="flex-1 text-center sm:text-left min-w-0 w-full">
@@ -3402,6 +3387,7 @@
 
     function resetAllProgress() {
       resetConfirmOpen = false;
+      try { localStorage.removeItem('ya_mistakes'); } catch (e) {}
       state = JSON.parse(JSON.stringify(DEFAULT_STATE));
       applyTelegramProfileName();
       saveState();
@@ -3502,6 +3488,8 @@
 
     initTelegramMiniApp();
     render();
+    if (!state.named) askName();
+    setInterval(() => { const el = document.getElementById('live-time'); if (el && lesson && lesson.phase !== 'done') el.textContent = '⏱ ' + clock(Math.round((Date.now() - lesson.startTime) / 1000)); }, 1000);
     flushing = flushResults().finally(() => { flushing = null; });
     setInterval(syncChrome, 60000);
   </script>
