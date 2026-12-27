@@ -1558,7 +1558,7 @@
       `;
     }
 
-    // ===== Boshlovchilar: 7 mavzu × 3 variant × 10 misol =====
+    // ===== Boshlovchilar: 9 mavzu × 3 daraja × 3 test × 10 misol =====
     const BEGIN = (() => {
       let seed = 1;
       const rnd = (a, b) => { seed = (seed * 16807) % 2147483647; return a + Math.floor((seed / 2147483647) * (b - a + 1)); };
@@ -1603,13 +1603,75 @@
           for (let j = 1; j < n; j++) { const v = m + rnd(-4, 4); list.push(v); sum += v; }
           list.push(n * m - sum); const q = make(list.join(';  '), m, nums(m, [1, 5]), "Yig'indini sonlar soniga bo'ling."); q.prompt = "O'rta arifmetigini toping:"; return q; }]
       ];
+      // A daraja: oson misollar
+      const calc = (e, v, h = "Shoshilmay hisoblang.") => make(`${e} = ?`, v, nums(v, [1, 10]), h);
+      const findX = (e, v) => { const q = make(e, v, nums(v, [1, 2]), "Teskari amalni bajaring."); q.prompt = "x ni toping:"; return q; };
+      const same = (i, mixed) => {
+        const d = rnd(5, 12); let a = rnd(1, d - 1), b = rnd(1, d - 1), w = mixed ? rnd(2, 5) : 0, u = mixed ? rnd(1, w - 1) : 0;
+        const minus = i % 2; if (minus && a < b) [a, b] = [b, a];
+        const n = minus ? (w - u) * d + a - b : (w + u) * d + a + b;
+        const t = (k, x) => (k ? k + ' ' : '') + `${x}/${d}`;
+        return make(`${t(w, a)} ${minus ? '−' : '+'} ${t(u, b)} = ?`, show(n, d, mixed), [1, 2, 3, 4].map(k => show(n + k, d, mixed)), "Maxrajlar bir xil: suratlar bilan amal bajaring.");
+      };
+      const EASY = [
+        () => { const a = rnd(2, 5), b = rnd(2, 9); return calc(`${a} × ${b}`, a * b); },
+        i => { const a = rnd(3, 8) * 100 + rnd(1, 4) * 10, b = rnd(1, 2) * 100 + rnd(1, 4) * 10; return i % 2 ? calc(`${a} − ${b}`, a - b) : calc(`${a} + ${b}`, a + b); },
+        () => { const a = rnd(11, 44), b = rnd(2, 5); return calc(`${a} × ${b}`, a * b); },
+        () => { const d = rnd(2, 5), r = rnd(21, 99); return calc(`${d * r} ÷ ${d}`, r); },
+        i => same(i, false),
+        i => same(i, true),
+        i => { const x = rnd(3, 20), c = rnd(2, 15); return i % 2 ? findX(`x − ${c} = ${x}`, x + c) : findX(`x + ${c} = ${x + c}`, x); },
+        () => { const b = rnd(2, 9), k = rnd(2, 6); return findX(`1 : ${b} = ${k} : x`, b * k); },
+        () => { const m = rnd(5, 30), r = rnd(1, 4), q = make(`${m - r};  ${m + r}`, m, nums(m, [1, 2]), "Qo'shib, 2 ga bo'ling."); q.prompt = "O'rta arifmetigini toping:"; return q; }
+      ];
+      // C daraja: matnli masalalar. ask(matn, javob, maslahat)
+      const ask = (text, v, hint, wrong) => ({ ...make(text, v, wrong || nums(v, [1, 2, 10]), hint), prompt: "Masalani yeching:", word: true });
+      const WORD = [
+        i => { const a = rnd(3, 9), b = rnd(3, 9), c = rnd(2, 8); return [
+          () => ask(`Har bir qutida ${a} tadan qalam bor. ${b} ta qutidan ${c} ta qalam olindi. Nechta qalam qoldi?`, a * b - c, "Avval jami qalamni toping."),
+          () => ask(`${a} qatorda ${b} tadan olma va yana ${c} tup nok ekildi. Jami nechta ko'chat ekildi?`, a * b + c, "Ko'paytiring, keyin qo'shing."),
+          () => ask(`${a * b} ta konfet ${a} ta bolaga teng bo'lindi, har biri yana ${c} tadan oldi. Har bir bolada nechta?`, b + c, "Avval bo'ling.")][i % 3](); },
+        i => { const a = rnd(250, 600), b = rnd(40, 180); return [
+          () => ask(`Maktabda ${a} o'g'il bola bor, qizlar undan ${b} ta ko'p. Jami nechta o'quvchi bor?`, 2 * a + b, "Avval qizlar sonini toping."),
+          () => ask(`Omborda ${a * 2} kg un bor edi. ${a} kg sotildi, keyin ${b} kg keltirildi. Necha kg bo'ldi?`, a + b, "Amallarni tartib bilan bajaring."),
+          () => ask(`Ikki sonning yig'indisi ${2 * a + b}, biri ikkinchisidan ${b} ta katta. Katta sonni toping.`, a + b, "(yig'indi + farq) ÷ 2")][i % 3](); },
+        i => { const a = rnd(12, 35), b = rnd(11, 25), c = rnd(20, 90); return [
+          () => ask(`Zalda ${a} qator, har qatorda ${b} ta o'rin bor. ${c} ta o'rin bo'sh. Nechta o'rin band?`, a * b - c, "Jami o'rindan bo'shini ayiring."),
+          () => ask(`To'g'ri to'rtburchak bo'yi ${a} m, eni ${b} m. Yuzi necha m²?`, a * b, "Yuza = bo'yi × eni."),
+          () => ask(`Mashina soatiga ${a + 40} km tezlikda ${b} soat yurdi va yana ${c} km yurdi. Jami necha km?`, (a + 40) * b + c, "Yo'l = tezlik × vaqt.")][i % 3](); },
+        i => { const d = rnd(3, 9), r = rnd(24, 250); return [
+          () => ask(`${d * r} ta kitob ${d} ta javonga teng terildi. Bitta javondan 5 ta olindi. Unda nechta qoldi?`, r - 5, "Avval bo'ling."),
+          () => ask(`${d} kg mahsulot ${d * r * 100} so'm. ${d + 2} kg necha so'm?`, r * 100 * (d + 2), "1 kg narxini toping."),
+          () => ask(`Poyezd ${d * r} km yo'lni ${d} soatda bosdi. Shu tezlikda 2 soatda necha km yuradi?`, 2 * r, "Tezlikni toping.")][i % 3](); },
+        i => { const d = rnd(4, 9), k = rnd(1, d - 2), t = d * rnd(4, 30); return [
+          () => ask(`Sinfga ${t} ta daftar keltirildi. ${k}/${d} qismi tarqatildi. Nechta daftar qoldi?`, t - t / d * k, "Avval 1 qismini toping."),
+          () => ask(`Kitobning ${k}/${d} qismi ${t / d * k} bet. Kitob necha betli?`, t, "Avval 1/" + d + " qismini toping."),
+          () => ask(`Yo'lning birinchi kuni 1/${d}, ikkinchi kuni ${k}/${d} qismi ta'mirlandi. Yo'l ${t} km bo'lsa, necha km qoldi?`, t - t / d * (k + 1), "Ta'mirlangan qismlarni qo'shing.")][i % 3](); },
+        i => { const d = rnd(3, 8), a = rnd(1, d - 1), w = rnd(3, 9), u = rnd(1, 2); const x = w * d + a, y = u * d + 1;
+          const f = n => show(n, d, true), t = i % 2 ? x + y : x - y;
+          return ask(i % 2 ? `Bir qopda ${f(x)} kg, ikkinchisida ${f(y)} kg guruch bor. Jami necha kg?` : `Arqon uzunligi ${f(x)} m edi. ${f(y)} m kesib olindi. Necha metr qoldi?`, f(t), "Noto'g'ri kasrga aylantiring.", [1, 2, 3, d].map(k => f(t + k))); },
+        i => { const x = rnd(6, 40), a = rnd(2, 6), c = rnd(5, 30); return [
+          () => ask(`Bir son o'ylandi. Uni ${a} ga ko'paytirib, ${c} qo'shilsa ${a * x + c} chiqadi. Qaysi son?`, x, "a·x + b = c tenglamasini tuzing."),
+          () => ask(`Akasi ukasidan ${a} marta katta. Ikkalasi birga ${(a + 1) * x} yoshda. Uka necha yoshda?`, x, "Ukaning yoshini x deng."),
+          () => ask(`Ikki javonda ${2 * x + c} ta kitob bor. Birinchisida ikkinchisidan ${c} ta ko'p. Ikkinchisida nechta?`, x, "x + (x + farq) = jami.")][i % 3](); },
+        i => { const a = rnd(2, 5), b = a + rnd(1, 4), k = rnd(3, 15); return [
+          () => ask(`Sinfda o'g'il va qiz bolalar nisbati ${a} : ${b}. Jami ${(a + b) * k} o'quvchi bor. Qizlar nechta?`, b * k, "Jami qismlar sonini toping."),
+          () => ask(`${a} ta daftar ${a * k * 500} so'm. ${b} ta daftar necha so'm?`, b * k * 500, "1 ta daftar narxini toping."),
+          () => ask(`${a} ta ishchi ishni ${b * k} kunda bajaradi. ${a * k} ta ishchi necha kunda bajaradi?`, b, "Teskari proporsiya.")][i % 3](); },
+        i => { const m = rnd(30, 80), p = rnd(2, 9); return [
+          () => ask(`Aziz uchta fandan ${m - p}, ${m} va ${m + p} ball oldi. O'rtacha bali nechchi?`, m, "Yig'indini 3 ga bo'ling."),
+          () => ask(`Ikki sonning o'rtachasi ${m}. Biri ${m - p}. Ikkinchisini toping.`, m + p, "Yig'indi = o'rtacha × 2."),
+          () => ask(`Mashina 2 soat ${m + p} km/soat, keyin 2 soat ${m - p} km/soat tezlikda yurdi. O'rtacha tezligi?`, m, "Jami yo'l ÷ jami vaqt.")][i % 3](); }
+      ];
       let pos = 0;
-      return topics.map(([title, sym, color, gen, key]) => { const t = key ? key - 1 : pos++; return { title, sym, color, variants: [1, 2, 3].map(v => {
-        seed = (t + 1) * 7919 + v * 104729;
-        const list = [], seen = new Set();
-        for (let i = 0; list.length < 10; ) { const q = gen(i); if (!seen.has(q.expr)) { seen.add(q.expr); list.push(q); i++; } }
-        return { id: `b${t + 1}v${v}`, title: `${title}, ${v}-variant`, desc: '10 ta misol', icon: sym, tags: ['Test'], xp: 40, stars: 15, free: true, exercises: list };
-      }) }; });
+      return topics.map(([title, sym, color, gen, key], n) => { const t = key ? key - 1 : pos++;
+        const levels = [['A', 'a', EASY[n]], ['B', 'v', gen], ['C', 'c', WORD[n]]];
+        return { title, sym, color, variants: levels.flatMap(([level, code, g], l) => [1, 2, 3].map(v => {
+          seed = (t + 1) * 7919 + v * 104729 + (l === 1 ? 0 : (l + 1) * 15485);
+          const list = [], seen = new Set();
+          for (let i = 0; list.length < 10; ) { const q = g(i); if (!seen.has(q.expr)) { seen.add(q.expr); list.push(q); i++; } }
+          return { id: `b${t + 1}${code}${v}`, level, title: `${title}, ${level}${v}-test`, desc: '10 ta misol', icon: sym, tags: ['Test', level], xp: 40, stars: 15, free: true, exercises: list };
+        })) }; });
     })();
     CURRICULUM.math.units.push({ id: 'begin', title: 'Boshlovchilar', subtitle: '', gradient: '', missions: BEGIN.flatMap(t => t.variants) });
 
@@ -1626,8 +1688,8 @@
       const units = CURRICULUM.math.units;
       const body = pm
         ? units.find(u => u.id === 'pm_math').missions.map(m => single(m, '#0F766E')).join('')
-        : BEGIN.map((t, i) => card(`${i + 1}. ${t.title}`, t.sym, t.color, `<div class="grid grid-cols-3 gap-2">${t.variants.map((m, v) =>
-            `<button class="var ${done(m.id) ? 'done' : ''}" onclick="startMission('${m.id}')">${v + 1}-variant<br><span class="text-xs">${done(m.id) ? done(m.id).acc + '%' : '10 misol'}</span></button>`).join('')}</div>`)).join('')
+        : BEGIN.map((t, i) => card(`${i + 1}. ${t.title}`, t.sym, t.color, [['A', 'Oson'], ['B', "O'rta"], ['C', 'Qiyin, masalalar']].map(([lv, name]) => `<div class="font-extrabold text-sm mt-2 mb-1">${lv} daraja: ${name}</div><div class="grid grid-cols-3 gap-2">${t.variants.filter(m => m.level === lv).map((m, v) =>
+            `<button class="var ${done(m.id) ? 'done' : ''}" onclick="startMission('${m.id}')">${lv}${v + 1}<br><span class="text-xs">${done(m.id) ? done(m.id).acc + '%' : '10 misol'}</span></button>`).join('')}</div>`).join(''))).join('')
           + `<h2 class="font-black text-xl my-4">Qo'shimcha mashqlar</h2>` + units.filter(u => u.id !== 'pm_math' && u.id !== 'begin').flatMap(u => u.missions).map(m => single(m, '#64748B')).join('');
       root.innerHTML = `<div class="lvl">
           <button class="${pm ? '' : 'on'}" onclick="setMathLevel('begin')">Boshlovchilar</button>
@@ -2199,7 +2261,7 @@
           ${stepLabel}
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug mb-4">${escapeHtml(ex.prompt)}</h2>
           ${passage}
-          ${ex.math ? `<div class="rounded-3xl bg-white border-2 border-slate-900 p-6 mb-4 text-center text-3xl font-black">${fmt(ex.expr)}</div>` : ''}
+          ${ex.math ? `<div class="rounded-3xl bg-white border-2 border-slate-900 p-6 mb-4 text-center ${ex.word ? 'text-lg leading-relaxed' : 'text-3xl'} font-black">${fmt(ex.expr)}</div>` : ''}
           ${contentHtml}
           ${hintBtn}
         </div>
