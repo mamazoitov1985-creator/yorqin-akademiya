@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="theme-color" content="#F6F8FC" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Yorqin Akademiya — matematika va ingliz tilini interaktiv darslar, testlar va o‘yinlar orqali o‘rganing." />
   <title>Yorqin Akademiya — Matematika va Ingliz tili</title>
   <!-- Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -347,7 +349,140 @@
     .topic .sym{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
     .var{border:2px solid #E2E8F0;border-bottom-width:4px;border-radius:14px;padding:9px 4px;font-weight:900;font-size:14px}
     .var.done{background:#DCFCE7;border-color:#16A34A;color:#166534}
-    div:has(>#stat-streak),div:has(>#stat-hearts),div:has(>#lesson-hearts),#lesson-combo-badge{display:none!important}
+  
+    /* ===== Yorqin Akademiya: refined visual layer ===== */
+    :root {
+      --ya-bg: #f6f8fc;
+      --ya-bg-dot: #edf1f8;
+      --ya-surface: #ffffff;
+      --ya-border: #e7ebf2;
+      --ya-text: #172033;
+      --ya-muted: #718096;
+      --ya-primary: #f47721;
+      --ya-primary-dark: #d95c0b;
+      --ya-primary-soft: #fff1e7;
+      --ya-primary-ring: rgba(244,119,33,.18);
+    }
+    body {
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(148,163,184,.12) 1px, transparent 0);
+      background-size: 22px 22px;
+      letter-spacing: -.012em;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(14,165,233,.55);
+      outline-offset: 3px;
+    }
+    ::selection { background: rgba(14,165,233,.18); }
+    .ya-card {
+      border: 1px solid var(--ya-border);
+      border-radius: 22px;
+      box-shadow: 0 8px 28px rgba(31,45,70,.045);
+      transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    .ya-card:hover {
+      border-color: #d9e1ed;
+      box-shadow: 0 12px 30px rgba(31,45,70,.075);
+    }
+    header {
+      border-bottom: 1px solid rgba(226,232,240,.9) !important;
+      box-shadow: 0 4px 18px rgba(15,23,42,.035);
+      padding-top: max(.65rem, env(safe-area-inset-top)) !important;
+    }
+    #mobile-nav {
+      border-top: 1px solid #e7ebf2 !important;
+      box-shadow: 0 -8px 26px rgba(15,23,42,.07) !important;
+      padding-bottom: max(7px, env(safe-area-inset-bottom)) !important;
+    }
+    .btn-3d {
+      border-radius: 16px;
+      font-weight: 900;
+      letter-spacing: -.01em;
+      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+    }
+    .btn-3d:active:not(:disabled) { transform: translateY(2px) scale(.99); }
+    .btn-primary, .btn-green, .btn-sky, .btn-orange, .btn-red, .btn-yellow, .btn-teal, .btn-pink {
+      box-shadow: 0 4px 0 var(--ya-primary-dark), 0 7px 14px rgba(15,23,42,.08);
+    }
+    .btn-green { box-shadow: 0 4px 0 var(--ya-green-dark), 0 7px 14px rgba(15,23,42,.07); }
+    .btn-sky { box-shadow: 0 4px 0 var(--ya-eng-dark), 0 7px 14px rgba(15,23,42,.07); }
+    .btn-red { box-shadow: 0 4px 0 var(--ya-red-dark), 0 7px 14px rgba(15,23,42,.07); }
+    .btn-yellow { box-shadow: 0 4px 0 var(--ya-yellow-dark), 0 7px 14px rgba(15,23,42,.07); }
+    .btn-teal { box-shadow: 0 4px 0 var(--ya-teal-dark), 0 7px 14px rgba(15,23,42,.07); }
+    .btn-pink { box-shadow: 0 4px 0 var(--ya-pink-dark), 0 7px 14px rgba(15,23,42,.07); }
+    .btn-neutral {
+      border: 1px solid #e1e7ef;
+      border-bottom: 3px solid #d5dde8;
+      box-shadow: 0 3px 10px rgba(15,23,42,.035);
+    }
+    .mission-node {
+      box-shadow: 0 5px 14px rgba(15,23,42,.08);
+    }
+    .mission-node.active {
+      box-shadow: 0 8px 20px var(--ya-primary-ring), 0 0 0 6px var(--ya-primary-soft);
+    }
+    .mission-node.completed { box-shadow: 0 7px 16px rgba(34,197,94,.2); }
+    .mission-node.unlocked { box-shadow: 0 7px 16px rgba(14,165,233,.18); }
+    .mission-node.locked { box-shadow: none; }
+    .topic {
+      border: 1px solid #e5eaf1;
+      border-radius: 20px;
+      box-shadow: 0 7px 0 var(--c), 0 12px 24px rgba(15,23,42,.045);
+    }
+    .lvl { background: #182338; box-shadow: 0 8px 20px rgba(15,23,42,.1); }
+    #lesson-overlay, #game-overlay { background: #f8faff; }
+    #lesson-overlay > div:first-child, #game-overlay > div:first-child {
+      background: rgba(255,255,255,.96);
+      border-bottom: 1px solid #e8edf4;
+    }
+    #lesson-footer {
+      background: rgba(255,255,255,.97);
+      border-top: 1px solid #e7ebf2 !important;
+      box-shadow: 0 -8px 24px rgba(15,23,42,.045);
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    #mission-modal-card, #hearts-modal > div, #exit-confirm-modal > div {
+      border: 1px solid rgba(226,232,240,.9);
+      box-shadow: 0 24px 70px rgba(15,23,42,.2);
+    }
+    #toast-container > div { box-shadow: 0 12px 30px rgba(15,23,42,.18); }
+    .no-scrollbar { scroll-behavior: smooth; }
+    @media (max-width: 767px) {
+      html, body { min-height: 100%; }
+      .mobile-safe-pb { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+      header { padding-left: 12px !important; padding-right: 12px !important; }
+      header > div { flex-wrap: nowrap !important; }
+      header .ml-auto { gap: 5px !important; }
+      header .ml-auto > div {
+        padding: 6px 8px !important;
+        border-width: 1px !important;
+        border-radius: 12px !important;
+        font-size: 11px !important;
+      }
+      #tab-content { overflow-wrap: anywhere; }
+      .ya-card { border-radius: 19px; }
+      .mission-node { width: 68px; height: 68px; }
+      #lesson-overlay .overflow-y-auto { overscroll-behavior: contain; }
+    }
+    @media (max-width: 380px) {
+      header .ml-auto > div { padding: 5px 6px !important; }
+      header .ml-auto { gap: 3px !important; }
+      header .ml-auto > div span:first-child { font-size: 11px; }
+      .mission-node { width: 62px; height: 62px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
   </style>
 </head>
 <body data-subject="math" data-theme="classic">
