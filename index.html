@@ -3,9 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#F6F8FC" />
-  <meta name="color-scheme" content="light" />
-  <meta name="description" content="Yorqin Akademiya — matematika va ingliz tilini interaktiv darslar, testlar va o‘yinlar orqali o‘rganing." />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Yorqin Akademiya — Matematika va Ingliz tili</title>
   <!-- Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -349,140 +347,7 @@
     .topic .sym{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
     .var{border:2px solid #E2E8F0;border-bottom-width:4px;border-radius:14px;padding:9px 4px;font-weight:900;font-size:14px}
     .var.done{background:#DCFCE7;border-color:#16A34A;color:#166534}
-  
-    /* ===== Yorqin Akademiya: refined visual layer ===== */
-    :root {
-      --ya-bg: #f6f8fc;
-      --ya-bg-dot: #edf1f8;
-      --ya-surface: #ffffff;
-      --ya-border: #e7ebf2;
-      --ya-text: #172033;
-      --ya-muted: #718096;
-      --ya-primary: #f47721;
-      --ya-primary-dark: #d95c0b;
-      --ya-primary-soft: #fff1e7;
-      --ya-primary-ring: rgba(244,119,33,.18);
-    }
-    body {
-      background-image:
-        radial-gradient(circle at 1px 1px, rgba(148,163,184,.12) 1px, transparent 0);
-      background-size: 22px 22px;
-      letter-spacing: -.012em;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    button, input, select, textarea { font: inherit; }
-    button { touch-action: manipulation; }
-    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 3px solid rgba(14,165,233,.55);
-      outline-offset: 3px;
-    }
-    ::selection { background: rgba(14,165,233,.18); }
-    .ya-card {
-      border: 1px solid var(--ya-border);
-      border-radius: 22px;
-      box-shadow: 0 8px 28px rgba(31,45,70,.045);
-      transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
-    }
-    .ya-card:hover {
-      border-color: #d9e1ed;
-      box-shadow: 0 12px 30px rgba(31,45,70,.075);
-    }
-    header {
-      border-bottom: 1px solid rgba(226,232,240,.9) !important;
-      box-shadow: 0 4px 18px rgba(15,23,42,.035);
-      padding-top: max(.65rem, env(safe-area-inset-top)) !important;
-    }
-    #mobile-nav {
-      border-top: 1px solid #e7ebf2 !important;
-      box-shadow: 0 -8px 26px rgba(15,23,42,.07) !important;
-      padding-bottom: max(7px, env(safe-area-inset-bottom)) !important;
-    }
-    .btn-3d {
-      border-radius: 16px;
-      font-weight: 900;
-      letter-spacing: -.01em;
-      transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
-    }
-    .btn-3d:active:not(:disabled) { transform: translateY(2px) scale(.99); }
-    .btn-primary, .btn-green, .btn-sky, .btn-orange, .btn-red, .btn-yellow, .btn-teal, .btn-pink {
-      box-shadow: 0 4px 0 var(--ya-primary-dark), 0 7px 14px rgba(15,23,42,.08);
-    }
-    .btn-green { box-shadow: 0 4px 0 var(--ya-green-dark), 0 7px 14px rgba(15,23,42,.07); }
-    .btn-sky { box-shadow: 0 4px 0 var(--ya-eng-dark), 0 7px 14px rgba(15,23,42,.07); }
-    .btn-red { box-shadow: 0 4px 0 var(--ya-red-dark), 0 7px 14px rgba(15,23,42,.07); }
-    .btn-yellow { box-shadow: 0 4px 0 var(--ya-yellow-dark), 0 7px 14px rgba(15,23,42,.07); }
-    .btn-teal { box-shadow: 0 4px 0 var(--ya-teal-dark), 0 7px 14px rgba(15,23,42,.07); }
-    .btn-pink { box-shadow: 0 4px 0 var(--ya-pink-dark), 0 7px 14px rgba(15,23,42,.07); }
-    .btn-neutral {
-      border: 1px solid #e1e7ef;
-      border-bottom: 3px solid #d5dde8;
-      box-shadow: 0 3px 10px rgba(15,23,42,.035);
-    }
-    .mission-node {
-      box-shadow: 0 5px 14px rgba(15,23,42,.08);
-    }
-    .mission-node.active {
-      box-shadow: 0 8px 20px var(--ya-primary-ring), 0 0 0 6px var(--ya-primary-soft);
-    }
-    .mission-node.completed { box-shadow: 0 7px 16px rgba(34,197,94,.2); }
-    .mission-node.unlocked { box-shadow: 0 7px 16px rgba(14,165,233,.18); }
-    .mission-node.locked { box-shadow: none; }
-    .topic {
-      border: 1px solid #e5eaf1;
-      border-radius: 20px;
-      box-shadow: 0 7px 0 var(--c), 0 12px 24px rgba(15,23,42,.045);
-    }
-    .lvl { background: #182338; box-shadow: 0 8px 20px rgba(15,23,42,.1); }
-    #lesson-overlay, #game-overlay { background: #f8faff; }
-    #lesson-overlay > div:first-child, #game-overlay > div:first-child {
-      background: rgba(255,255,255,.96);
-      border-bottom: 1px solid #e8edf4;
-    }
-    #lesson-footer {
-      background: rgba(255,255,255,.97);
-      border-top: 1px solid #e7ebf2 !important;
-      box-shadow: 0 -8px 24px rgba(15,23,42,.045);
-      padding-bottom: max(1rem, env(safe-area-inset-bottom));
-    }
-    #mission-modal-card, #hearts-modal > div, #exit-confirm-modal > div {
-      border: 1px solid rgba(226,232,240,.9);
-      box-shadow: 0 24px 70px rgba(15,23,42,.2);
-    }
-    #toast-container > div { box-shadow: 0 12px 30px rgba(15,23,42,.18); }
-    .no-scrollbar { scroll-behavior: smooth; }
-    @media (max-width: 767px) {
-      html, body { min-height: 100%; }
-      .mobile-safe-pb { padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
-      header { padding-left: 12px !important; padding-right: 12px !important; }
-      header > div { flex-wrap: nowrap !important; }
-      header .ml-auto { gap: 5px !important; }
-      header .ml-auto > div {
-        padding: 6px 8px !important;
-        border-width: 1px !important;
-        border-radius: 12px !important;
-        font-size: 11px !important;
-      }
-      #tab-content { overflow-wrap: anywhere; }
-      .ya-card { border-radius: 19px; }
-      .mission-node { width: 68px; height: 68px; }
-      #lesson-overlay .overflow-y-auto { overscroll-behavior: contain; }
-    }
-    @media (max-width: 380px) {
-      header .ml-auto > div { padding: 5px 6px !important; }
-      header .ml-auto { gap: 3px !important; }
-      header .ml-auto > div span:first-child { font-size: 11px; }
-      .mission-node { width: 62px; height: 62px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-      }
-    }
-
+    div:has(>#stat-streak),div:has(>#stat-hearts),div:has(>#lesson-hearts),#lesson-combo-badge{display:none!important}
   </style>
 </head>
 <body data-subject="math" data-theme="classic">
@@ -522,7 +387,7 @@
 
       <!-- Booster Status Card -->
       <div id="sidebar-boost-card" class="hidden rounded-2xl p-3 border-2 border-amber-300 bg-amber-50 text-xs font-extrabold text-amber-800 flex items-center gap-2">
-        <span class="text-lg">⚡</span>
+        <span class="text-lg"></span>
         <div class="leading-snug">
           <div>2x XP Kuchaytirgich faol!</div>
           <div id="sidebar-boost-count" class="text-amber-600 font-bold">1 ta dars qoldi</div>
@@ -563,7 +428,7 @@
           <!-- Live Stats Strip -->
           <div class="flex items-center gap-1.5 sm:gap-2.5 ml-auto">
             <div title="Kunlik seriya (Streak)" onclick="switchTab('profile')" class="cursor-pointer flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-orange-50 border-2 border-orange-200 text-orange-600 font-black text-xs sm:text-sm tabular-nums hover:bg-orange-100 transition-colors">
-              <span>🔥</span><span id="stat-streak">0</span>
+              <span></span><span id="stat-streak">0</span>
             </div>
             <div title="Yulduzlar (Do'kon uchun)" class="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-600 font-black text-xs sm:text-sm tabular-nums hover:bg-amber-100 transition-colors">
               <span>⭐</span><span id="stat-stars">0</span>
@@ -572,7 +437,7 @@
               <span>📊</span><span id="stat-xp">0%</span>
             </div>
             <div title="Jonlar (Yuraklar)" onclick="openHeartsInfo()" class="cursor-pointer flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-600 font-black text-xs sm:text-sm tabular-nums hover:bg-rose-100 transition-colors">
-              <span>❤️</span><span id="stat-hearts">5</span>
+              <span></span><span id="stat-hearts">5</span>
             </div>
             <button onclick="toggleSound()" id="sound-btn-mobile" title="Ovoz" class="md:hidden w-8 h-8 rounded-xl bg-slate-100 border border-slate-200 flex items-center justify-center text-sm cursor-pointer">
               <span id="sound-icon-m">🔊</span>
@@ -605,7 +470,7 @@
   <!-- Hearts Empty / Refill Modal -->
   <div id="hearts-modal" class="hidden fixed inset-0 z-[90] flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4" onclick="closeHeartsModal()">
     <div class="w-full max-w-sm bg-white rounded-3xl p-6 text-center shadow-2xl border-4 border-rose-200 pop-in" onclick="event.stopPropagation()">
-      <div class="text-5xl mb-2">❤️</div>
+      <div class="text-5xl mb-2"></div>
       <h3 class="text-xl font-black text-slate-900 mb-1" id="hearts-modal-title">Jonlar holati</h3>
       <p class="text-sm font-semibold text-slate-500 mb-5" id="hearts-modal-desc">Sizda hozir 5/5 jon mavjud.</p>
       <div class="flex flex-col gap-2.5">
@@ -633,10 +498,10 @@
         </div>
       </div>
       <div id="lesson-combo-badge" class="hidden px-2.5 py-1 rounded-full bg-amber-100 border-2 border-amber-300 text-amber-700 font-black text-xs shrink-0 pop-in">
-        🔥 <span id="lesson-combo-num">2</span>x
+        <span id="lesson-combo-num">2</span>x
       </div>
       <div class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-50 border-2 border-rose-200 text-rose-600 font-black text-sm shrink-0">
-        <span>❤️</span><span id="lesson-hearts">5</span>
+        <span></span><span id="lesson-hearts">5</span>
       </div>
     </div>
 
@@ -1197,9 +1062,9 @@
 
     const SHOP_ITEMS = {
       powerups: [
-        { id: 'hearts', title: "Jonlarni to'ldirish", desc: "Barcha 5 ta yurakchani darhol tiklaydi.", price: 50, icon: '❤️', color: 'rose' },
+        { id: 'hearts', title: "Jonlarni to'ldirish", desc: "Barcha 5 ta yurakchani darhol tiklaydi.", price: 50, icon: '', color: 'rose' },
         { id: 'freeze', title: 'Streak muzlatish', desc: "1 kun kirilmasa ham olovli seriyangiz saqlanadi.", price: 100, icon: '🧊', color: 'sky' },
-        { id: 'boost',  title: '2x XP Kuchaytirgich', desc: "Keyingi 2 ta topshiriqda ikki barobar XP oling!", price: 120, icon: '⚡', color: 'amber' }
+        { id: 'boost',  title: '2x XP Kuchaytirgich', desc: "Keyingi 2 ta topshiriqda ikki barobar XP oling!", price: 120, icon: '🎯', color: 'amber' }
       ],
       themes: [
         { id: 'classic',  title: 'Quyoshli Klassik', price: 0,   swatches: ['#FF7A00', '#0EA5E9', '#FACC15'] },
@@ -1220,8 +1085,8 @@
       { id: 'first',   icon: '🌱', title: 'Birinchi qadam',   desc: '1 ta topshiriqni yakunlang',         check: s => Object.keys(s.completed).length >= 1 },
       { id: 'math3',   icon: '🧮', title: 'Matematik',        desc: '3 ta matematika topshirig’i',        check: s => Object.keys(s.completed).filter(k => k.startsWith('m')).length >= 3 },
       { id: 'eng3',    icon: '🇬🇧', title: 'Poliglot',         desc: '3 ta ingliz tili topshirig’i',       check: s => Object.keys(s.completed).filter(k => k.startsWith('e')).length >= 3 },
-      { id: 'streak3', icon: '🔥', title: 'Olovli seriya',    desc: '3+ kunlik seriyaga yeting',        check: s => s.streak >= 3 },
-      { id: 'xp200',   icon: '⚡', title: 'Energiya manbai',  desc: '200+ XP to\'plang',                check: s => s.xp >= 200 },
+      { id: 'streak3', icon: '', title: 'Olovli seriya',    desc: '3+ kunlik seriyaga yeting',        check: s => s.streak >= 3 },
+      { id: 'xp200',   icon: '🎯', title: 'Energiya manbai',  desc: '200+ XP to\'plang',                check: s => s.xp >= 200 },
       { id: 'shopper', icon: '🛍️', title: 'Yulduz xaridori',  desc: "Do'kondan narsa sotib oling",      check: s => s.purchases >= 1 },
       { id: 'gamer',   icon: '🎮', title: "O'yin chempioni",  desc: "Mini-o'yinda 50+ ball to'plang",   check: s => Math.max(s.highScores.mathSpeed, s.highScores.engSpeed, s.highScores.fractionRush, s.highScores.lineSniper) >= 50 },
       { id: 'perfect', icon: '💎', title: 'Mukammal dars',    desc: '100% aniqlik bilan topshiriq yeching', check: s => s.perfectLessons >= 1 }
@@ -1517,13 +1382,13 @@
     // To'g'ri javob uchun mushaklar
     function fireworks() {
       const colors = ['#FACC15', '#F97316', '#22C55E', '#38BDF8', '#F43F5E', '#A855F7'];
-      [[25, 30], [75, 22], [50, 45]].forEach(([x, y], n) => setTimeout(() => {
-        for (let i = 0; i < 22; i++) {
-          const d = document.createElement('i'), a = i / 22 * Math.PI * 2, r = 60 + Math.random() * 60;
-          d.style.cssText = `position:fixed;left:${x}%;top:${y}%;width:8px;height:8px;border-radius:50%;z-index:9999;pointer-events:none;background:${colors[(i + n) % colors.length]}`;
+      [[22, 32], [78, 26], [50, 45], [30, 62], [70, 60]].forEach(([x, y], n) => setTimeout(() => {
+        for (let i = 0; i < 40; i++) {
+          const d = document.createElement('i'), a = i / 40 * Math.PI * 2, r = 50 + Math.random() * 110;
+          d.style.cssText = `position:fixed;left:${x}%;top:${y}%;width:15px;height:15px;border-radius:50%;box-shadow:0 0 8px 2px rgba(250,204,21,.6);z-index:9999;pointer-events:none;background:${colors[(i + n) % colors.length]}`;
           document.body.appendChild(d);
           if (!d.animate) { d.remove(); continue; }
-          d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 30}px) scale(.3)`, opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => d.remove();
+          d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 30}px) scale(.3)`, opacity: 0 }], { duration: 1200, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => d.remove();
         }
       }, n * 130));
     }
@@ -1811,6 +1676,50 @@
           () => ask(`Ikki sonning o'rtachasi ${m}. Biri ${m - p}. Ikkinchisini toping.`, m + p, "Yig'indi = o'rtacha × 2."),
           () => ask(`Mashina 2 soat ${m + p} km/soat, keyin 2 soat ${m - p} km/soat tezlikda yurdi. O'rtacha tezligi?`, m, "Jami yo'l ÷ jami vaqt.")][i % 3](); }
       ];
+      // Prezident maktabi: A, B, C
+      const n = (a, b) => rnd(a, b);
+      const P = {
+        A: [
+          () => { const a = n(2, 20), d = n(3, 9); return ask(`${a}, ${a + d}, ${a + 2 * d}, ${a + 3 * d}, ... keyingi son?`, a + 4 * d, "Farqni toping."); },
+          () => { const a = n(2, 6); return ask(`${a}, ${a * 2}, ${a * 4}, ${a * 8}, ... keyingi son?`, a * 16, "Har safar 2 marta."); },
+          () => { const k = n(3, 12), c = n(3, 9); return ask(`3 ta daftar ${3 * k * 1000} so'm. ${c} ta daftar necha so'm?`, c * k * 1000, "Bittasining narxi."); },
+          () => { const a = n(8, 25), b = n(3, 7); return ask(`To'g'ri to'rtburchak bo'yi ${a} sm, eni ${b} sm. Perimetri?`, 2 * (a + b), "(a + b) × 2"); },
+          () => { const a = n(9, 30), b = n(2, 8); return ask(`Qizlar ${a} ta, o'g'il bolalar ${b} ta ko'p. Jami nechta?`, 2 * a + b, "Avval o'g'il bolalar."); },
+          () => { const m = n(12, 30) * 2; return ask(`Yo'lda har 2 m ga ko'chat ekildi, ikkala uchida ham bor. Yo'l ${m} m. Nechta ko'chat?`, m / 2 + 1, "Oraliqlardan 1 ta ko'p."); },
+          () => { const x = n(6, 30), c = n(5, 20); return ask(`Songa ${c} qo'shilsa ${x + c} chiqadi. Sonning 3 baravari?`, 3 * x, "Avval sonni toping."); },
+          () => { const h = n(2, 9); return ask(`${h} soatda necha daqiqa bor va unga 15 daqiqa qo'shilsa?`, h * 60 + 15, "1 soat = 60 daqiqa."); },
+          () => { const k = n(3, 12); return ask(`${k * 4} ning 3/4 qismi nechaga teng?`, 3 * k, "Avval 1/4."); },
+          () => { const a = n(4, 15); return ask(`Kvadrat tomoni ${a} sm. Yuzi necha sm²?`, a * a, "a × a"); }
+        ],
+        B: [
+          () => { const a = n(2, 9); return ask(`${a}, ${a + 2}, ${a + 6}, ${a + 12}, ${a + 20}, ... keyingi son?`, a + 30, "Farqlar: 2, 4, 6..."); },
+          () => { const r = n(4, 12), t = n(14, 30); return ask(`Tovuq va quyonlarning ${t} ta boshi, ${2 * t + 2 * r} ta oyog'i bor. Quyonlar nechta?`, r, "Hammasi tovuq deb oling."); },
+          () => { const k = n(10, 30); return ask(`Kitobning 1/4 qismi, keyin qolganining 1/3 qismi o'qildi. Kitob ${k * 4} bet. Necha bet qoldi?`, 2 * k, "Bosqichma-bosqich."); },
+          () => { const a = n(12, 30), b = n(4, 10); return ask(`Perimetri ${2 * (a + b)} sm, eni ${b} sm. Yuzi necha sm²?`, a * b, "Avval bo'yi."); },
+          () => { const k = n(5, 20); return ask(`Ota o'g'lidan 4 marta katta, farqlari ${3 * k} yosh. Ota necha yoshda?`, 4 * k, "Farq = 3 qism."); },
+          () => { const d = n(8, 99); return ask(`Bugundan ${d} kun o'tdi. To'liq haftalardan tashqari necha kun ortadi?`, d % 7, "7 ga bo'lib, qoldiqni oling."); },
+          () => { const k = n(6, 12); return ask(`${k} ta o'quvchi bir-biri bilan bir martadan qo'l berib ko'rishdi. Nechta ko'rishish bo'ldi?`, k * (k - 1) / 2, "n × (n − 1) ÷ 2"); },
+          () => { const a = n(40, 70), b = n(50, 90), t = n(2, 5); return ask(`Ikki mashina qarama-qarshi ${a} va ${b} km/soat tezlikda yurib, ${t} soatda uchrashdi. Masofa?`, (a + b) * t, "Tezliklarni qo'shing."); },
+          () => { const m = n(20, 60), d = n(2, 9); return ask(`4 ta sonning o'rtachasi ${m}. Uchtasi ${m - d}, ${m}, ${m + 2 * d}. To'rtinchisi?`, m - d, "Yig'indi = o'rtacha × 4."); },
+          () => { const k = n(4, 20); return ask(`Narx 20% oshib ${k * 600} so'm bo'ldi. Oldin necha so'm edi?`, k * 500, "Yangi narx = 120%."); }
+        ],
+        C: [
+          () => { const a = n(1, 6); return ask(`${a * (a + 1)}, ${(a + 1) * (a + 2)}, ${(a + 2) * (a + 3)}, ${(a + 3) * (a + 4)}, ... keyingi son?`, (a + 4) * (a + 5), "Ketma-ket sonlar ko'paytmasi."); },
+          () => { const x = n(8, 40); return ask(`Sonni 3 ga ko'paytirib, 12 ayirib, 3 ga bo'lib, 7 qo'shildi: ${x + 3} chiqdi. Son?`, x, "Teskari amallar."); },
+          () => { const a = n(2, 6), k = n(2, 5); return ask(`Bir quvur hovuzni ${3 * k} soatda, ikkinchisi ${6 * k} soatda to'ldiradi. Birga necha soatda?`, 2 * k, "1 soatdagi ulushlarni qo'shing."); },
+          () => { const a = n(3, 12), b = n(4, 15); return ask(`Ali qatorda boshidan ${a}-, oxiridan ${b}-. Yana ${a + b} kishi qo'shildi. Qatorda necha kishi?`, 2 * (a + b) - 1, "Ali ikki marta sanalmasin."); },
+          () => { const c = n(3, 7); return ask(`Qutida ${c} xil rangli sharlar ko'p. Bir xil rangli 3 ta aniq chiqishi uchun kamida nechta olish kerak?`, 2 * c + 1, "Eng omadsiz holat."); },
+          () => { const k = n(3, 15); return ask(`Uch ketma-ket juft sonning yig'indisi ${6 * k + 6}. Eng kattasi?`, 2 * k + 4, "O'rtadagisi = yig'indi ÷ 3."); },
+          () => { const a = n(3, 9); return ask(`Kub qirrasi ${a} sm. To'la sirti necha sm²?`, 6 * a * a, "6 ta yoq."); },
+          () => { const k = n(3, 12), m = n(3, 9); return ask(`${k} ta ishchi ishni ${4 + 2 * m} kunda bajaradi. 4 kundan keyin yana ${k} ta ishchi qo'shildi. Qolgan ish necha kunda bitadi?`, m, "Ishchi-kunlarni hisoblang."); },
+          () => { const v = n(2, 5) * 5, t = n(20, 45), len = v * 5; return ask(`Poyezd uzunligi ${len} m, ko'prik ${v * t - len} m. Tezlik ${v} m/s. Poyezd ko'prikdan to'liq necha soniyada o'tadi?`, t, "Yo'l = poyezd + ko'prik."); },
+          () => { const k = n(5, 30); return ask(`Akada ukadan 3 marta ko'p pul bor. Aka ukaga ${k * 1000} so'm bersa, tenglashadi. Akada necha so'm edi?`, 3 * k * 1000, "Farqning yarmi beriladi."); }
+        ]
+      };
+      globalThis.PMTESTS = ['A', 'B', 'C'].flatMap((level, l) => [1, 2, 3].map(v => {
+        seed = 90001 + l * 7919 + v * 104729;
+        return { id: `mp${level}${v}`, level, title: `Prezident maktabi, ${level}${v}-test`, icon: '🧠', tags: ['PM', level], xp: 60, stars: 30, free: true, exercises: P[level].map(g => g()) };
+      }));
       let pos = 0;
       return topics.map(([title, sym, color, gen, key], n) => { const t = key ? key - 1 : pos++;
         const levels = [['A', 'a', EASY[n]], ['B', 'v', gen], ['C', 'c', WORD[n]]];
@@ -1827,6 +1736,8 @@
 
     function setMathLevel(l) { sfx.click(); state.mathLevel = l; saveState(); render(); }
 
+    CURRICULUM.math.units.push({ id: 'pm_tests', title: 'Prezident maktabi testlari', subtitle: '', gradient: '', missions: PMTESTS });
+
     function renderMathTab(root) {
       const pm = state.mathLevel === 'pm';
       const done = id => state.completed[id];
@@ -1835,10 +1746,11 @@
       const single = (m, color) => card(m.title, m.icon, color, `<button class="var w-full ${done(m.id) ? 'done' : ''}" onclick="startMission('${m.id}')">${done(m.id) ? `Bajarildi: ${done(m.id).acc}%. Qayta yechish` : 'Boshlash'}</button>`);
       const units = CURRICULUM.math.units;
       const body = pm
-        ? units.find(u => u.id === 'pm_math').missions.map(m => single(m, '#0F766E')).join('')
+        ? [['A', 'Oson'], ['B', "O'rta"], ['C', 'Qiyin']].map(([lv, name]) => card(`${lv} daraja: ${name}`, lv, '#0F766E', `<div class="grid grid-cols-3 gap-2">${PMTESTS.filter(m => m.level === lv).map((m, v) => `<button class="var ${done(m.id) ? 'done' : ''}" onclick="startMission('${m.id}')">${lv}${v + 1}<br><span class="text-xs">${done(m.id) ? done(m.id).acc + '%' : '10 misol'}</span></button>`).join('')}</div>`)).join('')
+          + `<h2 class="font-black text-xl my-4">Qo'shimcha mashqlar</h2>` + units.find(u => u.id === 'pm_math').missions.map(m => single(m, '#64748B')).join('')
         : BEGIN.map((t, i) => card(`${i + 1}. ${t.title}`, t.sym, t.color, [['A', 'Oson'], ['B', "O'rta"], ['C', 'Qiyin, masalalar']].map(([lv, name]) => `<div class="font-extrabold text-sm mt-2 mb-1">${lv} daraja: ${name}</div><div class="grid grid-cols-3 gap-2">${t.variants.filter(m => m.level === lv).map((m, v) =>
             `<button class="var ${done(m.id) ? 'done' : ''}" onclick="startMission('${m.id}')">${lv}${v + 1}<br><span class="text-xs">${done(m.id) ? done(m.id).acc + '%' : '10 misol'}</span></button>`).join('')}</div>`).join(''))).join('')
-          + `<h2 class="font-black text-xl my-4">Qo'shimcha mashqlar</h2>` + units.filter(u => u.id !== 'pm_math' && u.id !== 'begin').flatMap(u => u.missions).map(m => single(m, '#64748B')).join('');
+          + `<h2 class="font-black text-xl my-4">Qo'shimcha mashqlar</h2>` + units.filter(u => u.id !== 'pm_math' && u.id !== 'begin' && u.id !== 'pm_tests').flatMap(u => u.missions).map(m => single(m, '#64748B')).join('');
       root.innerHTML = `<div class="lvl">
           <button class="${pm ? '' : 'on'}" onclick="setMathLevel('begin')">Boshlovchilar</button>
           <button class="${pm ? 'on' : ''}" onclick="setMathLevel('pm')">Prezident maktabi</button></div>
@@ -2018,7 +1930,7 @@
 
             <!-- Quick 5-Minute Games Callout -->
             <div class="rounded-3xl p-5 text-white shadow-md relative overflow-hidden" style="background: linear-gradient(135deg, #14B8A6 0%, #0EA5E9 100%);">
-              <div class="text-xs font-extrabold uppercase tracking-wide opacity-90 mb-1">⚡ Tezkor mashq</div>
+              <div class="text-xs font-extrabold uppercase tracking-wide opacity-90 mb-1">Tezkor mashq</div>
               <h3 class="text-base font-black leading-snug mb-3">60 soniyalik o'yin bilan ko'proq yulduz yuting!</h3>
               <button onclick="switchTab('games')" class="btn-3d bg-white text-teal-700 border-b-4 border-teal-200 w-full py-2.5 rounded-2xl text-xs font-black uppercase">
                 🎮 O'yinlarga o'tish
@@ -2607,7 +2519,7 @@
         title.className = 'font-black text-lg text-emerald-700 leading-tight';
         title.textContent = ['Barakalla!', 'Ajoyib javob!', 'Zo\'r natija!', 'Ofarin!'][Math.floor(Math.random() * 4)];
         desc.className = 'text-sm font-bold text-emerald-600 leading-snug';
-        desc.textContent = detail || (lesson.combo >= 2 ? `${lesson.combo} ta ketma-ket to'g'ri! 🔥` : 'Shunday davom eting!');
+        desc.textContent = detail || (lesson.combo >= 2 ? `${lesson.combo} ta ketma-ket to'g'ri! ` : 'Shunday davom eting!');
         btn.className = 'btn-3d btn-green w-full sm:w-auto sm:min-w-[180px] py-3.5 px-7 rounded-2xl font-black text-base tracking-wide uppercase';
       } else {
         footer.className = 'shrink-0 border-t-2 border-rose-300 bg-rose-50 px-4 py-4 transition-colors duration-200';
@@ -2770,6 +2682,10 @@
           <div class="w-28 h-28 rounded-3xl flex items-center justify-center mb-4 shadow-lg float-slow" style="background: linear-gradient(135deg, #BBF7D0 0%, #16A34A 100%);">
             <div class="w-24 h-24">${MASCOT_SVG}</div>
           </div>
+          ${(([g, color, title, text]) => `<div class="w-full max-w-xs rounded-3xl bg-white border-4 p-4 mb-4" style="border-color:${color}">
+            <div class="rounded-full bg-slate-50 border-2 border-slate-200 px-4 py-2 font-black" style="color:${color}">${title}</div>
+            <div class="flex items-center justify-center gap-4"><div class="w-24 h-24">${MASCOT_SVG}</div><div class="font-black leading-none" style="font-size:110px;color:${color}">${g}</div></div>
+            <div class="font-extrabold text-blue-700">${text}</div></div>`)(acc >= 90 ? [5, '#DB2777', 'Sizga 5 baho! A’lo!', 'Kelajaging o’z qo’lingda!'] : acc >= 70 ? [4, '#DC2626', 'Sizga 4 baho!', 'Yaxshi! Yana ozgina harakat qilsangiz, a’lo bo’ladi.'] : acc >= 50 ? [3, '#D97706', 'Sizga 3 baho', 'O’z ustingizda ko’proq ishlang. Siz uddalaysiz!'] : [2, '#2563EB', 'Yana bir urinib ko’ring', 'Xatolardan o’rganamiz. Keyingi safar albatta yaxshi bo’ladi!'])}
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">Topshiriq bajarildi! 🎉</h2>
           <p class="text-sm font-bold text-slate-500 mb-6">${escapeHtml(lesson.mission.title)}: ${acc}%</p>
           <div class="grid grid-cols-2 gap-3 w-full max-w-md">
@@ -2847,7 +2763,7 @@
       saveState();
       syncChrome();
       closeHeartsModal();
-      showToast("Barcha 5 ta jon tiklandi! ❤️", 'green');
+      showToast("Barcha 5 ta jon tiklandi! ", 'green');
     }
 
     function practiceGainHeart() {
@@ -2866,7 +2782,7 @@
       const cards = [
         {
           id: 'mathSpeed',
-          icon: '⚡',
+          icon: '🎯',
           title: 'Tezkor Matematika',
           desc: "60 soniya ichida qo'shish, ayirish va ko'paytirish misollarini yeching!",
           grad: 'linear-gradient(135deg, #FF7A00 0%, #F59E0B 100%)',
@@ -2940,11 +2856,11 @@
       sfx.click();
       clearInterval(gameInterval);
       const titles = {
-        mathSpeed: '⚡ Tezkor Matematika',
+        mathSpeed: 'Tezkor Matematika',
         engSpeed: "🇬🇧 So'z Topish Poygasi",
         fractionRush: '🍕 Kasr Ustasi',
         lineSniper: "🎯 Son O'qi Snayperi",
-        quickHeart: '❤️ +1 Jon Mashqi'
+        quickHeart: '+1 Jon Mashqi'
       };
       game = {
         mode,
@@ -2992,7 +2908,7 @@
         game.currentQ = { ans };
         body.innerHTML = `
           <div class="text-center pop-in">
-            ${game.combo >= 2 ? `<div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-black text-xs mb-3">🔥 ${game.combo}x kombo!</div>` : ''}
+            ${game.combo >= 2 ? `<div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-black text-xs mb-3">${game.combo}x kombo!</div>` : ''}
             <div class="rounded-3xl bg-orange-50 border-2 border-orange-200 p-8 mb-6">
               <div class="text-4xl sm:text-5xl font-black text-slate-900 tabular-nums">${a} ${op === '-' ? '−' : op} ${b} = ?</div>
             </div>
@@ -3010,7 +2926,7 @@
         game.currentQ = { ans: target.uz, en: target.en };
         body.innerHTML = `
           <div class="text-center pop-in">
-            ${game.combo >= 2 ? `<div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-black text-xs mb-3">🔥 ${game.combo}x kombo!</div>` : ''}
+            ${game.combo >= 2 ? `<div class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 font-black text-xs mb-3">${game.combo}x kombo!</div>` : ''}
             <div class="rounded-3xl bg-sky-50 border-2 border-sky-200 p-8 mb-6 flex flex-col items-center gap-3">
               <div class="text-xs font-extrabold uppercase text-sky-600">Tarjimasini toping</div>
               <div class="text-4xl sm:text-5xl font-black text-slate-900">${escapeHtml(target.en)}</div>
@@ -3163,7 +3079,7 @@
           saveState();
           syncChrome();
           closeGame();
-          showToast("+1 Jon qo'shildi! ❤️", 'green');
+          showToast("+1 Jon qo'shildi! ", 'green');
         } else {
           sfx.wrong();
           showToast("Xato! Qayta urinib ko'ring.", 'red');
@@ -3411,9 +3327,9 @@
       sfx.buy();
       state.stars -= it.price;
       state.purchases++;
-      if (id === 'hearts') { state.hearts = 5; showToast("5/5 Jon tiklandi! ❤️", 'green'); }
+      if (id === 'hearts') { state.hearts = 5; showToast("5/5 Jon tiklandi! ", 'green'); }
       if (id === 'freeze') { state.streakFreezes++; showToast("Streak muzlatish qo'shildi! 🧊", 'sky'); }
-      if (id === 'boost') { state.xpBoostLessons += 2; showToast("2x XP Kuchaytirgich yoqildi! ⚡", 'amber'); }
+      if (id === 'boost') { state.xpBoostLessons += 2; showToast("2x XP Kuchaytirgich yoqildi! ", 'amber'); }
       saveState();
       render();
     }
@@ -3515,7 +3431,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
           <div class="ya-card p-5">
             <div class="flex items-center justify-between mb-3">
-              <h3 class="text-sm font-black uppercase text-slate-700">🔥 Kunlik seriya</h3>
+              <h3 class="text-sm font-black uppercase text-slate-700">Kunlik seriya</h3>
               <span class="text-xs font-extrabold text-sky-600">🧊 ${state.streakFreezes} muzlatish</span>
             </div>
             <div class="text-3xl font-black text-orange-500 mb-3">${state.streak} kun ketma-ket!</div>
@@ -3523,7 +3439,7 @@
               ${dayLabels.map((lbl, i) => `
                 <div class="flex flex-col items-center gap-1">
                   <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base font-black ${state.streakDays[i] ? 'bg-orange-500 text-white shadow-sm' : 'bg-slate-100 text-slate-300'}">
-                    ${state.streakDays[i] ? '🔥' : '•'}
+                    ${state.streakDays[i] ? '✓' : '•'}
                   </div>
                   <span class="text-xs font-extrabold text-slate-500">${lbl}</span>
                 </div>
