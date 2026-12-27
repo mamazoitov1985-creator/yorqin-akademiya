@@ -421,7 +421,7 @@
 
           <!-- Desktop page title -->
           <div class="hidden md:flex items-center gap-2.5 min-w-0">
-            <h1 id="page-title" class="text-xl font-black text-slate-900 tracking-tight truncate">Missiyalar</h1>
+            <h1 id="page-title" class="text-xl font-black text-slate-900 tracking-tight truncate">Topshiriqlar</h1>
             <span id="page-subject-pill" class="px-3 py-1 rounded-full text-xs font-extrabold"></span>
           </div>
 
@@ -677,7 +677,8 @@
     `;
 
     const NAV_ITEMS = [
-      { id: 'missions', label: 'Missiyalar', icon: '🗺️' },
+      { id: 'missions', label: 'Topshiriqlar', icon: '🗺️' },
+      { id: 'league',   label: 'Reyting',    icon: '🏆' },
       { id: 'games',    label: "O'yinlar",   icon: '🎮' },
     ];
 
@@ -818,7 +819,7 @@
               {
                 id: 'm8',
                 title: "Matematika chempioni",
-                desc: "Barcha mavzular bo'yicha yakuniy super missiya!",
+                desc: "Barcha mavzular bo'yicha yakuniy super topshiriq!",
                 icon: '👑',
                 tags: ['Aralash', 'Final'],
                 xp: 75,
@@ -1063,7 +1064,7 @@
       powerups: [
         { id: 'hearts', title: "Jonlarni to'ldirish", desc: "Barcha 5 ta yurakchani darhol tiklaydi.", price: 50, icon: '❤️', color: 'rose' },
         { id: 'freeze', title: 'Streak muzlatish', desc: "1 kun kirilmasa ham olovli seriyangiz saqlanadi.", price: 100, icon: '🧊', color: 'sky' },
-        { id: 'boost',  title: '2x XP Kuchaytirgich', desc: "Keyingi 2 ta missiyada ikki barobar XP oling!", price: 120, icon: '⚡', color: 'amber' }
+        { id: 'boost',  title: '2x XP Kuchaytirgich', desc: "Keyingi 2 ta topshiriqda ikki barobar XP oling!", price: 120, icon: '⚡', color: 'amber' }
       ],
       themes: [
         { id: 'classic',  title: 'Quyoshli Klassik', price: 0,   swatches: ['#FF7A00', '#0EA5E9', '#FACC15'] },
@@ -1081,14 +1082,14 @@
 
 
     const ACHIEVEMENTS = [
-      { id: 'first',   icon: '🌱', title: 'Birinchi qadam',   desc: '1 ta missiyani yakunlang',         check: s => Object.keys(s.completed).length >= 1 },
-      { id: 'math3',   icon: '🧮', title: 'Matematik',        desc: '3 ta matematika missiyasi',        check: s => Object.keys(s.completed).filter(k => k.startsWith('m')).length >= 3 },
-      { id: 'eng3',    icon: '🇬🇧', title: 'Poliglot',         desc: '3 ta ingliz tili missiyasi',       check: s => Object.keys(s.completed).filter(k => k.startsWith('e')).length >= 3 },
+      { id: 'first',   icon: '🌱', title: 'Birinchi qadam',   desc: '1 ta topshiriqni yakunlang',         check: s => Object.keys(s.completed).length >= 1 },
+      { id: 'math3',   icon: '🧮', title: 'Matematik',        desc: '3 ta matematika topshirig’i',        check: s => Object.keys(s.completed).filter(k => k.startsWith('m')).length >= 3 },
+      { id: 'eng3',    icon: '🇬🇧', title: 'Poliglot',         desc: '3 ta ingliz tili topshirig’i',       check: s => Object.keys(s.completed).filter(k => k.startsWith('e')).length >= 3 },
       { id: 'streak3', icon: '🔥', title: 'Olovli seriya',    desc: '3+ kunlik seriyaga yeting',        check: s => s.streak >= 3 },
       { id: 'xp200',   icon: '⚡', title: 'Energiya manbai',  desc: '200+ XP to\'plang',                check: s => s.xp >= 200 },
       { id: 'shopper', icon: '🛍️', title: 'Yulduz xaridori',  desc: "Do'kondan narsa sotib oling",      check: s => s.purchases >= 1 },
       { id: 'gamer',   icon: '🎮', title: "O'yin chempioni",  desc: "Mini-o'yinda 50+ ball to'plang",   check: s => Math.max(s.highScores.mathSpeed, s.highScores.engSpeed, s.highScores.fractionRush, s.highScores.lineSniper) >= 50 },
-      { id: 'perfect', icon: '💎', title: 'Mukammal dars',    desc: '100% aniqlik bilan missiya yeching', check: s => s.perfectLessons >= 1 }
+      { id: 'perfect', icon: '💎', title: 'Mukammal dars',    desc: '100% aniqlik bilan topshiriq yeching', check: s => s.perfectLessons >= 1 }
     ];
 
     // Prezident maktabi bloki: [savol, to'g'ri javob, 3 ta xato javob, maslahat]
@@ -1322,7 +1323,7 @@
     const avgScore = () => { const v = Object.values(state.completed); return v.length ? Math.round(v.reduce((a, c) => a + c.acc, 0) / v.length) : 0; };
     // Har to'g'ri javob: A = 1, B = 2, C = 3 yulduzcha (eng yaxshi urinish saqlanadi)
     const starRate = m => ({ A: 1, B: 2, C: 3 })[m.level] || ((m.tags || []).includes('PM') ? 2 : 1);
-    const totalStars = () => Object.entries(state.completed).reduce((a, [id, c]) => a + (c.st ?? (/^b\d+v/.test(id) ? Math.round(c.acc / 10) * 2 : 0)), 0);
+    const totalStars = () => Object.entries(state.completed).reduce((a, [id, c]) => a + (c.st ?? (/^b\d+[avc]\d/.test(id) ? Math.round(c.acc / 10) * { a: 1, v: 2, c: 3 }[id.replace(/^b\d+/, '')[0]] : 0)), 0);
 
     function getLevel(xp) {
       return Math.floor(xp / 150) + 1;
@@ -1377,6 +1378,20 @@
     // =========================================================
     let confettiParticles = [];
     let confettiRaf = null;
+
+    // To'g'ri javob uchun mushaklar
+    function fireworks() {
+      const colors = ['#FACC15', '#F97316', '#22C55E', '#38BDF8', '#F43F5E', '#A855F7'];
+      [[25, 30], [75, 22], [50, 45]].forEach(([x, y], n) => setTimeout(() => {
+        for (let i = 0; i < 22; i++) {
+          const d = document.createElement('i'), a = i / 22 * Math.PI * 2, r = 60 + Math.random() * 60;
+          d.style.cssText = `position:fixed;left:${x}%;top:${y}%;width:8px;height:8px;border-radius:50%;z-index:9999;pointer-events:none;background:${colors[(i + n) % colors.length]}`;
+          document.body.appendChild(d);
+          if (!d.animate) { d.remove(); continue; }
+          d.animate([{ transform: 'translate(0,0) scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * r}px,${Math.sin(a) * r + 30}px) scale(.3)`, opacity: 0 }], { duration: 800, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => d.remove();
+        }
+      }, n * 130));
+    }
 
     function launchConfetti(count = 90) {
       const canvas = document.getElementById('confetti-canvas');
@@ -1463,7 +1478,7 @@
 
       // Page title
       const navItem = NAV_ITEMS.find(n => n.id === state.tab);
-      document.getElementById('page-title').textContent = navItem ? navItem.label : 'Missiyalar';
+      document.getElementById('page-title').textContent = navItem ? navItem.label : 'Topshiriqlar';
       const pill = document.getElementById('page-subject-pill');
       if (state.tab === 'missions') {
         pill.className = `px-3 py-1 rounded-full text-xs font-extrabold ${state.subject === 'math' ? 'bg-orange-100 text-orange-700' : 'bg-sky-100 text-sky-700'}`;
@@ -1493,7 +1508,7 @@
       const boostCard = document.getElementById('sidebar-boost-card');
       if (state.xpBoostLessons > 0) {
         boostCard.classList.remove('hidden');
-        document.getElementById('sidebar-boost-count').textContent = `${state.xpBoostLessons} ta missiya qoldi`;
+        document.getElementById('sidebar-boost-count').textContent = `${state.xpBoostLessons} ta topshiriq qoldi`;
       } else {
         boostCard.classList.add('hidden');
       }
@@ -1861,7 +1876,7 @@
                 </div>
                 <div>
                   <div class="text-2xl font-black text-slate-900 tabular-nums">${state.todayXp}<span class="text-sm text-slate-400 font-bold"> / ${state.dailyGoal} XP</span></div>
-                  <div class="text-xs font-bold text-slate-500 mt-0.5">${doneMissions} / ${totalMissions} missiya tugatildi</div>
+                  <div class="text-xs font-bold text-slate-500 mt-0.5">${doneMissions} / ${totalMissions} topshiriq tugatildi</div>
                 </div>
               </div>
             </div>
@@ -1903,7 +1918,7 @@
       if (!m) return;
       if (!unlocked) {
         sfx.wrong();
-        showToast("Avval oldingi missiyani yakunlang!", 'orange');
+        showToast("Avval oldingi topshiriqni yakunlang!", 'orange');
         return;
       }
       sfx.pop();
@@ -2401,7 +2416,7 @@
       const ex = lesson.mission.exercises[lesson.index];
       if (lesson.mpSelLeft !== null && lesson.mpSelRight !== null) {
         if (lesson.mpSelLeft === lesson.mpSelRight) {
-          sfx.correct();
+          sfx.correct(); fireworks();
           lesson.mpMatched.add(lesson.mpSelLeft);
           lesson.mpSelLeft = null;
           lesson.mpSelRight = null;
@@ -2535,7 +2550,7 @@
       keepMistake(ex, !ok);
 
       if (ok) {
-        sfx.correct();
+        sfx.correct(); fireworks();
         lesson.correctCount++;
         lesson.combo++;
         state.totalCorrect++;
@@ -2620,7 +2635,7 @@
           <div class="w-28 h-28 rounded-3xl flex items-center justify-center mb-4 shadow-lg float-slow" style="background: linear-gradient(135deg, #BBF7D0 0%, #16A34A 100%);">
             <div class="w-24 h-24">${MASCOT_SVG}</div>
           </div>
-          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">Missiya bajarildi! 🎉</h2>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">Topshiriq bajarildi! 🎉</h2>
           <p class="text-sm font-bold text-slate-500 mb-6">${escapeHtml(lesson.mission.title)}: ${acc}%</p>
           <div class="grid grid-cols-2 gap-3 w-full max-w-md">
             <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4"><div class="text-xs font-extrabold text-emerald-700">O'rtacha ball</div><div class="text-2xl font-black text-emerald-700 mt-1">${avgScore()}%</div></div>
@@ -2676,7 +2691,7 @@
       const modal = document.getElementById('hearts-modal');
       document.getElementById('hearts-modal-title').textContent = `Jonlar: ${state.hearts} / 5`;
       document.getElementById('hearts-modal-desc').textContent = state.hearts >= 5
-        ? "Barcha jonlaringiz to'la! Yangi missiya boshlashingiz mumkin."
+        ? "Barcha jonlaringiz to'la! Yangi topshiriq boshlashingiz mumkin."
         : "Darslarda xato qilganingizda 1 ta jon kamayadi. Har 30 daqiqada 1 ta jon o'zi tiklanadi.";
       document.getElementById('hearts-refill-btn').disabled = state.hearts >= 5 || state.stars < 50;
       document.getElementById('hearts-free-btn').disabled = state.hearts >= 5;
@@ -2944,7 +2959,7 @@
 
     function submitGameFrac() {
       if (game.fracSelected.size === game.currentQ.num) {
-        sfx.correct();
+        sfx.correct(); fireworks();
         game.score += 20;
         showToast("+20 ball! Zo'r! 🍕", 'green');
       } else {
@@ -2992,7 +3007,7 @@
     function submitGameLine() {
       const diff = Math.abs(game.nlVal - game.currentQ.target);
       if (diff <= 0.01) {
-        sfx.correct();
+        sfx.correct(); fireworks();
         game.score += 20;
         showToast("Aniq tegdi! +20 ball 🎯", 'green');
       } else {
@@ -3021,7 +3036,7 @@
         return;
       }
       if (ok) {
-        sfx.correct();
+        sfx.correct(); fireworks();
         game.combo++;
         const pts = 10 + (game.combo >= 3 ? 5 : 0);
         game.score += pts;
@@ -3181,7 +3196,7 @@
           <div>
             <div class="text-xs font-extrabold uppercase tracking-wider opacity-80">Yulduzlar do'koni</div>
             <h2 class="text-xl sm:text-2xl font-black mt-0.5">Balansingiz: ${state.stars} ⭐</h2>
-            <p class="text-xs sm:text-sm font-bold opacity-85 mt-1">Missiya va o'yinlarda yulduz yig'ing va yangi mavzular oching!</p>
+            <p class="text-xs sm:text-sm font-bold opacity-85 mt-1">Topshiriq va o'yinlarda yulduz yig'ing va yangi mavzular oching!</p>
           </div>
           <div class="text-5xl float-slow shrink-0">🛍️</div>
         </div>
@@ -3254,7 +3269,7 @@
       if (!it) return;
       if (state.stars < it.price) {
         sfx.wrong();
-        showToast("Yulduzlar yetarli emas! Missiya bajaring ⭐", 'red');
+        showToast("Yulduzlar yetarli emas! Topshiriq bajaring ⭐", 'red');
         return;
       }
       if (id === 'hearts' && state.hearts >= 5) return;
@@ -3414,7 +3429,7 @@
           </div>
           <div class="ya-card p-4 text-center">
             <div class="text-2xl font-black text-emerald-600 tabular-nums">${doneTotal} / 16</div>
-            <div class="text-xs font-extrabold text-slate-500 mt-0.5">Missiyalar</div>
+            <div class="text-xs font-extrabold text-slate-500 mt-0.5">Topshiriqlar</div>
           </div>
           <div class="ya-card p-4 text-center">
             <div class="text-2xl font-black text-orange-500 tabular-nums">${acc}%</div>
