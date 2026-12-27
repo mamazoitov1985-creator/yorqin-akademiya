@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
-  <title>Panda — Matematika va Ingliz tili</title>
+  <title>Yorqin Akademiya — Matematika va Ingliz tili</title>
   <!-- Telegram Mini App SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <!-- Public Tailwind CSS CDN -->
@@ -354,8 +354,8 @@
       <div class="flex items-center gap-3 px-2 py-2 mb-1">
         <div id="sidebar-mascot" class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-md shrink-0" style="background: linear-gradient(135deg, #FACC15 0%, #FF7A00 100%);"></div>
         <div class="min-w-0">
-          <div class="text-xl font-black tracking-tight text-slate-900 leading-tight">Panda</div>
-          <div class="text-xs font-extrabold tracking-wide uppercase" style="color: var(--ya-primary-dark);">Mat &amp; Ingliz</div>
+          <div class="text-lg font-black tracking-tight text-slate-900 leading-tight">Yorqin</div>
+          <div class="text-xs font-extrabold tracking-wide uppercase" style="color: var(--ya-primary-dark);">Akademiya</div>
         </div>
       </div>
 
@@ -521,7 +521,7 @@
   <!-- Full-Screen Exit Confirm Modal -->
   <div id="exit-confirm-modal" class="hidden fixed inset-0 z-[95] flex items-center justify-center bg-slate-900/50 backdrop-blur-[2px] p-4">
     <div class="w-full max-w-xs bg-white rounded-3xl p-6 text-center shadow-2xl border-4 border-amber-200 pop-in">
-      <div class="text-4xl mb-2">🐼</div>
+      <div class="text-4xl mb-2">🦉</div>
       <h3 class="text-lg font-black text-slate-900 mb-1">Darsdan chiqasizmi?</h3>
       <p class="text-xs font-semibold text-slate-500 mb-5">Hozirgi urinish natijasi saqlanmaydi. Bir oz qoldi!</p>
       <div class="flex flex-col gap-2">
@@ -652,30 +652,21 @@
     // 2. MASCOT & SVG ICONS
     // =========================================================
     const MASCOT_SVG = `
-      <svg viewBox="0 0 64 64" class="w-full h-full p-0.5" fill="none">
-        <!-- Ears -->
-        <circle cx="15" cy="17" r="9" fill="#1E293B"/>
-        <circle cx="49" cy="17" r="9" fill="#1E293B"/>
-        <circle cx="15" cy="17" r="4.5" fill="#475569"/>
-        <circle cx="49" cy="17" r="4.5" fill="#475569"/>
-        <!-- Head -->
-        <ellipse cx="32" cy="35" rx="23" ry="20.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
-        <!-- Eye patches -->
-        <ellipse cx="22.5" cy="33" rx="7.5" ry="6.2" transform="rotate(-14 22.5 33)" fill="#1E293B"/>
-        <ellipse cx="41.5" cy="33" rx="7.5" ry="6.2" transform="rotate(14 41.5 33)" fill="#1E293B"/>
-        <!-- Eyes -->
-        <circle cx="23.5" cy="32.5" r="3.4" fill="#FFFFFF"/>
-        <circle cx="40.5" cy="32.5" r="3.4" fill="#FFFFFF"/>
-        <circle cx="24" cy="32.5" r="1.9" fill="#0F172A"/>
-        <circle cx="40" cy="32.5" r="1.9" fill="#0F172A"/>
-        <circle cx="24.8" cy="31.5" r="0.9" fill="#FFFFFF"/>
-        <circle cx="40.8" cy="31.5" r="0.9" fill="#FFFFFF"/>
-        <!-- Rosy cheeks -->
-        <ellipse cx="14.5" cy="40.5" rx="3.8" ry="2.2" fill="#FDA4AF" fill-opacity="0.75"/>
-        <ellipse cx="49.5" cy="40.5" rx="3.8" ry="2.2" fill="#FDA4AF" fill-opacity="0.75"/>
-        <!-- Nose & happy smile -->
-        <ellipse cx="32" cy="40" rx="3.6" ry="2.6" fill="#1E293B"/>
-        <path d="M26.5 44.5 Q32 49.5 37.5 44.5" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <svg viewBox="0 0 64 64" class="w-full h-full p-1" fill="none">
+        <ellipse cx="32" cy="36" rx="22" ry="22" fill="#FFFFFF" fill-opacity="0.96"/>
+        <path d="M14 20 L20 9 L28 19 Z" fill="#FFFBEB"/>
+        <path d="M50 20 L44 9 L36 19 Z" fill="#FFFBEB"/>
+        <circle cx="24" cy="31" r="8" fill="#0F172A"/>
+        <circle cx="40" cy="31" r="8" fill="#0F172A"/>
+        <circle cx="24" cy="31" r="5" fill="#FFFFFF"/>
+        <circle cx="40" cy="31" r="5" fill="#FFFFFF"/>
+        <circle cx="25.5" cy="30.5" r="2.7" fill="#0F172A"/>
+        <circle cx="41.5" cy="30.5" r="2.7" fill="#0F172A"/>
+        <circle cx="26.5" cy="29.3" r="1.1" fill="#FFFFFF"/>
+        <circle cx="42.5" cy="29.3" r="1.1" fill="#FFFFFF"/>
+        <path d="M27 40 L37 40 L32 48 Z" fill="#FF7A00"/>
+        <ellipse cx="15" cy="40" rx="3.5" ry="2" fill="#FDA4AF" fill-opacity="0.7"/>
+        <ellipse cx="49" cy="40" rx="3.5" ry="2" fill="#FDA4AF" fill-opacity="0.7"/>
       </svg>
     `;
 
@@ -1088,7 +1079,7 @@
     const LEAGUE_PEERS = [
       { id: 'p1', name: 'Aziza Karimova',    avatar: '🦊', badge: '👑', mathXp: 640, engXp: 580, likes: 24, city: 'Toshkent' },
       { id: 'p2', name: 'Sardor Toshmatov',  avatar: '🐯', badge: '🚀', mathXp: 590, engXp: 460, likes: 19, city: 'Samarqand' },
-      { id: 'p3', name: 'Madina Rustamova',  avatar: '🐨', badge: '💎', mathXp: 430, engXp: 620, likes: 31, city: "Farg'ona" },
+      { id: 'p3', name: 'Madina Rustamova',  avatar: '🐼', badge: '💎', mathXp: 430, engXp: 620, likes: 31, city: "Farg'ona" },
       { id: 'p4', name: 'Javohir Alimov',    avatar: '🦁', badge: '✨', mathXp: 380, engXp: 340, likes: 14, city: 'Buxoro' },
       { id: 'p5', name: 'Dilnoza Qodirova',  avatar: '🐰', badge: '✨', mathXp: 290, engXp: 410, likes: 16, city: 'Andijon' },
       { id: 'p6', name: 'Bekzod Ergashev',   avatar: '🐻', badge: '✨', mathXp: 210, engXp: 190, likes: 9,  city: 'Namangan' },
@@ -1106,24 +1097,115 @@
       { id: 'perfect', icon: '💎', title: 'Mukammal dars',    desc: '100% aniqlik bilan missiya yeching', check: s => s.perfectLessons >= 1 }
     ];
 
+    // Prezident maktabi bloki: [savol, to'g'ri javob, 3 ta xato javob, maslahat]
+    const Q = (list, text) => list.map(q => ({ type: 'mcq', prompt: q[0], answer: q[1], options: shuffle(q.slice(1, 5)), hint: q[5], text }));
+    const M = (id, title, icon, exercises) => ({ id, title, icon, exercises, desc: "Prezident maktabi imtihoniga tayyorgarlik.", tags: ['PM'], xp: 60, stars: 30 });
+    const PM = (id, title, missions) => ({ id, title, subtitle: "Imtihon uslubidagi topshiriqlar", gradient: 'linear-gradient(135deg, #0F766E 0%, #0EA5E9 100%)', missions });
+
+    CURRICULUM.math.units.unshift(PM('pm_math', "Prezident maktabi: fikrlash va masala", [
+      M('pm1', "Tanqidiy fikrlash", '🧠', Q([
+        ["3, 4, 6, 9, 13, ... keyingi son?", "18", "17", "16", "19", "Farqlar: 1, 2, 3, 4..."],
+        ["28 o'quvchidan qizlar o'g'il bolalardan 4 ta ko'p. Qizlar nechta?", "16", "12", "14", "18", "(28 + 4) : 2"],
+        ["Aziz Bekdan, Bek Diyordan, Sardor esa Azizdan baland. Eng past kim?", "Diyor", "Aziz", "Bek", "Sardor", "Bo'y bo'yicha tartiblang."],
+        ["Bugun chorshanba. 100 kundan keyin qaysi kun?", "Juma", "Payshanba", "Shanba", "Chorshanba", "100 ni 7 ga bo'lganda qoldiq?"],
+        ["10 m yog'ochni 1 m li bo'laklarga bo'lish uchun necha marta arralanadi?", "9", "10", "11", "8", "Oxirgi kesish 2 ta bo'lak beradi."],
+        ["Tovuq va quyonlarning 10 ta boshi, 28 ta oyog'i bor. Quyonlar nechta?", "4", "5", "6", "3", "Hammasi tovuq bo'lsa, 20 oyoq."]
+      ])),
+      M('pm2', "Masala yechish", '🧮', Q([
+        ["Poyezd 09:45 da jo'nab, 2 soat 30 daqiqa yurdi. Qachon yetib keldi?", "12:15", "11:75", "12:05", "11:15", "Avval 2 soat qo'shing."],
+        ["3 ta daftar 12 000 so'm. 7 ta daftar necha so'm?", "28 000", "24 000", "32 000", "21 000", "Bitta daftar narxini toping."],
+        ["To'g'ri to'rtburchak perimetri 30 sm, eni 6 sm. Yuzi necha sm²?", "54", "180", "144", "36", "Bo'yi = 15 − 6"],
+        ["240 betli kitobning 1/4 qismi, keyin qolganining 1/3 qismi o'qildi. Necha bet qoldi?", "120", "100", "140", "60", "Birinchi kundan keyin 180 bet qoladi."],
+        ["4 bola bir-biri bilan bir martadan qo'l berib ko'rishdi. Nechta ko'rishish bo'ldi?", "6", "4", "8", "12", "3 + 2 + 1"],
+        ["Sonni 5 ga ko'paytirib, 8 qo'shilsa 53 chiqdi. Son nechchi?", "9", "8", "11", "12", "Amallarni teskari bajaring."]
+      ])),
+      M('pm3', "Mantiqiy tuzoqlar", '🕵️', Q([
+        ["2, 6, 12, 20, 30, ... keyingi son?", "42", "40", "36", "44", "1×2, 2×3, 3×4..."],
+        ["5 ta mashina 5 daqiqada 5 ta detal yasaydi. 100 ta mashina 100 ta detalni necha daqiqada yasaydi?", "5", "100", "20", "1", "Bitta mashina bitta detalga qancha vaqt sarflaydi?"],
+        ["Qutida 3 qizil, 5 ko'k, 2 yashil shar bor. Qaramay kamida nechta olinsa, bir xil rangli 2 ta aniq chiqadi?", "4", "3", "6", "2", "Eng omadsiz holatni o'ylang."],
+        ["Ali qatorda boshidan 7-, oxiridan 9-. Qatorda necha kishi?", "15", "16", "17", "14", "Ali ikki marta sanalmasin."],
+        ["Soat 3:00 da millar orasidagi burchak necha gradus?", "90", "30", "60", "120", "Har bir soat oralig'i 30°."],
+        ["4 ta sonning o'rtachasi 15. Uchtasi 12, 14, 18. To'rtinchisi?", "16", "15", "17", "14", "Yig'indi 60."]
+      ]))
+    ]));
+
+    CURRICULUM.english.units.unshift(PM('pm_eng', "Prezident maktabi: Grammar va Reading", [
+      M('pe1', "Grammar 1", '✏️', Q([
+        ["She ___ to school every day.", "goes", "go", "going", "gone", "Present Simple, he/she/it"],
+        ["Look! The boys ___ football.", "are playing", "play", "plays", "played", "Look! — hozir"],
+        ["We ___ to Samarkand last summer.", "went", "go", "gone", "going", "last summer — o'tgan zamon"],
+        ["There ___ some milk in the fridge.", "is", "are", "be", "am", "milk sanalmaydi"],
+        ["My bag is ___ than yours.", "heavier", "heavy", "heaviest", "more heavy", "than — qiyosiy daraja"],
+        ["___ you swim when you were five?", "Could", "Can", "Are", "Do", "can ning o'tgan zamoni"]
+      ])),
+      M('pe2', "Grammar 2", '📝', Q([
+        ["I have lived here ___ 2020.", "since", "for", "from", "at", "Boshlanish nuqtasi"],
+        ["If it rains, we ___ at home.", "will stay", "stayed", "would stayed", "staying", "First conditional"],
+        ["How ___ money do you have?", "much", "many", "few", "lot", "money sanalmaydi"],
+        ["The film was ___ good that I watched it twice.", "so", "such", "too", "very", "so ... that"],
+        ["She is good ___ maths.", "at", "in", "on", "for", "good at"],
+        ["This is the ___ building in the city.", "tallest", "taller", "tall", "most tall", "the + -est"]
+      ])),
+      M('pe3', "Reading", '📖', [
+        ...Q([
+          ["How does Malika get to school?", "By bike", "By bus", "On foot", "By car", "Ikkinchi gapga qarang."],
+          ["What is her favourite subject?", "Science", "Maths", "English", "Art", "because so'zini toping."],
+          ["When does she visit the library?", "On Fridays", "Every day", "On Mondays", "At weekends", "library"]
+        ], "Malika is eleven. She usually cycles to school. Her favourite subject is Science because she enjoys doing experiments. Every Friday she borrows a book from the library."),
+        ...Q([
+          ["Why do bees visit flowers?", "To collect nectar", "To sleep", "To drink rain", "To build nests there", "nectar"],
+          ["What do bees carry between flowers?", "Pollen", "Honey", "Water", "Seeds", "Uchinchi gap."],
+          ["The word 'vital' means:", "very important", "very small", "dangerous", "sweet", "Asalarisiz meva bo'lmaydi."]
+        ], "Bees fly from flower to flower to collect nectar, which they turn into honey. While doing this, they carry pollen between plants. This is vital, because many fruits cannot grow without it.")
+      ]),
+      M('pe4', "Akademik so'zlar", '🔤', [
+        [["solve", "yechmoq"], ["compare", "solishtirmoq"], ["explain", "tushuntirmoq"], ["choose", "tanlamoq"], ["measure", "o'lchamoq"]],
+        [["knowledge", "bilim"], ["experiment", "tajriba"], ["environment", "atrof-muhit"], ["ancient", "qadimiy"], ["improve", "yaxshilamoq"]]
+      ].map(set => ({ type: 'match_pairs', prompt: "Juftini toping:", pairs: set.map(([en, uz]) => ({ en, uz })) })))
+    ]));
+
+    GAME_VOCAB.push(...[["answer","javob"],["question","savol"],["science","fan (tabiiy)"],["library","kutubxona"],["journey","sayohat"],["quickly","tez"],["difficult","qiyin"],["between","orasida"],["decide","qaror qilmoq"],["discover","kashf qilmoq"],["island","orol"],["weather","ob-havo"],["always","har doim"],["borrow","qarzga olmoq"],["healthy","sog'lom"],["invent","ixtiro qilmoq"]].map(([en, uz]) => ({ en, uz })));
+
+    // O'qituvchi uchun natijalar: Google Apps Script havolasini shu yerga qo'ying
+    const RESULTS_URL = '';
+    async function flushResults() {
+      if (!RESULTS_URL) return;
+      while (state.pending && state.pending.length) {
+        const row = state.pending[0];
+        try {
+          await fetch(RESULTS_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(row) });
+        } catch (e) { return; }
+        state.pending = state.pending.filter(x => x.key !== row.key);
+        saveState();
+      }
+    }
+    let flushing = null;
+    function sendResult(row) {
+      if (!RESULTS_URL) return;
+      state.pending = [...(state.pending || []), { ...row, key: Date.now() }].slice(-50);
+      saveState();
+      if (!flushing) flushing = flushResults().finally(() => { flushing = null; });
+    }
+
+
     // =========================================================
     // 4. PERSISTENT STATE
     // =========================================================
     const STORAGE_KEY = 'yorqin_akademiya_state_v1';
     const DEFAULT_STATE = {
-      name: "Azizbek (Siz)",
-      avatar: '🐼',
+      name: "O'quvchi",
+      avatar: '🦉',
       subject: 'math',
       tab: 'missions',
       leagueTab: 'total',
-      xp: 85,
-      mathXp: 50,
-      engXp: 35,
-      todayXp: 25,
+      xp: 0,
+      mathXp: 0,
+      engXp: 0,
+      todayXp: 0,
       dailyGoal: 50,
-      stars: 140,
+      stars: 0,
       hearts: 5,
-      streak: 3,
+      streak: 0,
       streakFreezes: 1,
       xpBoostLessons: 0,
       soundOn: true,
@@ -1137,8 +1219,8 @@
       perfectLessons: 0,
       purchases: 0,
       likedPeers: {},
-      lastActiveDay: new Date().toDateString(),
-      streakDays: [true, true, true, false, false, false, false], // Mon..Sun visual
+      lastActiveDay: null,
+      streakDays: [false, false, false, false, false, false, false], // Mon..Sun visual
       highScores: { mathSpeed: 0, engSpeed: 0, fractionRush: 0, lineSniper: 0 }
     };
 
@@ -1159,8 +1241,45 @@
       }
     }
 
+    const HEART_MS = 30 * 60 * 1000;
+    function refreshTime() {
+      const now = new Date(), today = now.toDateString();
+      const day = new Date(today);
+      const monday = new Date(day);
+      monday.setDate(day.getDate() - (day.getDay() + 6) % 7);
+      if (state.dayKey !== today) {
+        if (state.dayKey || state.lastActiveDay !== today) state.todayXp = 0;
+        state.dayKey = today;
+      }
+      if (state.weekKey !== monday.toDateString()) {
+        state.weekKey = monday.toDateString();
+        state.streakDays = [false, false, false, false, false, false, false];
+      }
+      if (state.lastActiveDay) {
+        const missed = Math.round((day - new Date(state.lastActiveDay)) / 864e5) - 1;
+        if (missed > 0 && state.streak > 0) {
+          if (state.streakFreezes >= missed) {
+            state.streakFreezes -= missed;
+            const y = new Date(day); y.setDate(y.getDate() - 1);
+            state.lastActiveDay = y.toDateString();
+          } else state.streak = 0;
+        }
+      }
+      if (state.hearts >= 5) state.heartsAt = null;
+      else if (!state.heartsAt) state.heartsAt = Date.now();
+      else {
+        const n = Math.floor((Date.now() - state.heartsAt) / HEART_MS);
+        if (n > 0) {
+          state.hearts = Math.min(5, state.hearts + n);
+          state.heartsAt = state.hearts >= 5 ? null : state.heartsAt + n * HEART_MS;
+        }
+      }
+    }
+
     let tgCloudTimer = null;
     function saveState() {
+      refreshTime();
+      state.updatedAt = Date.now();
       const json = JSON.stringify(state);
       try {
         localStorage.setItem(STORAGE_KEY, json);
@@ -1211,7 +1330,7 @@
     }
 
     function isMissionUnlocked(subject, missionId) {
-      if (state.completed[missionId]) return true;
+      if (state.completed[missionId] || /^p[me]\d/.test(missionId)) return true;
       const flat = CURRICULUM[subject].units.flatMap(u => u.missions);
       const idx = flat.findIndex(m => m.id === missionId);
       if (idx <= 1) return true; // first 2 unlocked immediately for instant fun
@@ -1230,8 +1349,8 @@
       return CURRICULUM[subject].units.flatMap(u => u.missions).find(m => m.id === id);
     }
 
-    function addRewardXp(amount, subject) {
-      const mult = state.xpBoostLessons > 0 ? 2 : 1;
+    function addRewardXp(amount, subject, boost = false) {
+      const mult = boost && state.xpBoostLessons > 0 ? 2 : 1;
       const finalXp = amount * mult;
       state.xp += finalXp;
       state.todayXp += finalXp;
@@ -1310,6 +1429,7 @@
     // 7. HEADER, NAV & THEME SYNC
     // =========================================================
     function syncChrome() {
+      refreshTime();
       document.body.setAttribute('data-subject', state.subject);
       document.body.setAttribute('data-theme', state.theme || 'classic');
       syncTelegramTheme();
@@ -1654,7 +1774,10 @@
       }
       sfx.click();
       lesson = {
-        mission: m,
+        mission: { ...m, exercises: m.exercises.slice() },
+        total: m.exercises.length,
+        wrong: 0,
+        missed: [],
         subject: state.subject,
         index: 0,
         correctCount: 0,
@@ -1822,6 +1945,7 @@
       ` : '';
 
       let contentHtml = '';
+      const passage = ex.text ? `<div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-4 mb-4 font-semibold leading-relaxed">${escapeHtml(ex.text)}</div>` : '';
 
       if (ex.type === 'numeric_input') {
         const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '−', '0', '⌫'];
@@ -1989,6 +2113,7 @@
         <div class="pop-in">
           ${stepLabel}
           <h2 class="text-xl sm:text-2xl font-black text-slate-900 leading-snug mb-4">${escapeHtml(ex.prompt)}</h2>
+          ${passage}
           ${contentHtml}
           ${hintBtn}
         </div>
@@ -2161,6 +2286,10 @@
         return;
       }
       if (lesson.phase === 'feedback') {
+        if (state.hearts <= 0 && lesson.index + 1 < lesson.mission.exercises.length) {
+          openHeartsInfo();
+          return;
+        }
         sfx.click();
         lesson.index++;
         if (lesson.index >= lesson.mission.exercises.length) {
@@ -2216,11 +2345,16 @@
         lesson.combo++;
         state.totalCorrect++;
         if (ex.audio && state.soundOn) setTimeout(() => speakEnglish(ex.audio), 150);
-        showLessonFeedback(true, ex.hint ? `To'g'ri! ${ex.audio ? `"${ex.audio}"` : ''}` : '');
+        showLessonFeedback(true, ex.audio ? `"${ex.audio}"` : '');
       } else {
         sfx.wrong();
         lesson.combo = 0;
         lesson.mistakes++;
+        if (lesson.index < lesson.total) {
+          lesson.wrong++;
+          lesson.missed.push(ex.prompt);
+          lesson.mission.exercises.push(ex);
+        }
         state.hearts = Math.max(0, state.hearts - 1);
         document.getElementById('lesson-hearts').textContent = state.hearts;
         document.getElementById('lesson-body').classList.add('shake-x');
@@ -2236,10 +2370,10 @@
       sfx.fanfare();
       launchConfetti(110);
 
-      const total = lesson.mission.exercises.length;
-      const acc = Math.round((lesson.correctCount / total) * 100);
+      refreshTime();
+      const acc = Math.round(((lesson.total - lesson.wrong) / lesson.total) * 100);
       const starsEarned = acc >= 90 ? 3 : (acc >= 60 ? 2 : 1);
-      const xpEarned = addRewardXp(lesson.mission.xp, lesson.subject);
+      const xpEarned = addRewardXp(lesson.mission.xp, lesson.subject, true);
       const bonusStars = lesson.mission.stars + (starsEarned === 3 ? 10 : 0);
       state.stars += bonusStars;
 
@@ -2266,6 +2400,11 @@
       syncChrome();
 
       const secs = Math.max(5, Math.round((Date.now() - lesson.startTime) / 1000));
+      sendResult({
+        name: state.name, tgId: tgUser?.id || '', subject: CURRICULUM[lesson.subject].name,
+        mission: lesson.mission.title, acc, correct: lesson.total - lesson.wrong, total: lesson.total,
+        seconds: secs, missed: lesson.missed.join(' | ')
+      });
       document.getElementById('lesson-progress-bar').style.width = '100%';
       document.getElementById('lesson-footer').className = 'shrink-0 border-t-2 border-slate-200 bg-white px-4 py-4';
       document.getElementById('lesson-feedback').classList.add('hidden');
@@ -2347,7 +2486,7 @@
       document.getElementById('hearts-modal-title').textContent = `Jonlar: ${state.hearts} / 5`;
       document.getElementById('hearts-modal-desc').textContent = state.hearts >= 5
         ? "Barcha jonlaringiz to'la! Yangi missiya boshlashingiz mumkin."
-        : "Darslarda xato qilganingizda 1 ta jon kamayadi. Tiklash uchun quyidagi usullardan foydalaning.";
+        : "Darslarda xato qilganingizda 1 ta jon kamayadi. Har 30 daqiqada 1 ta jon o'zi tiklanadi.";
       document.getElementById('hearts-refill-btn').disabled = state.hearts >= 5 || state.stars < 50;
       document.getElementById('hearts-free-btn').disabled = state.hearts >= 5;
       modal.classList.remove('hidden');
@@ -2634,11 +2773,16 @@
           <div class="mb-3">Son o'qida <span class="px-3 py-1 rounded-xl bg-orange-100 text-orange-700 font-black text-2xl">${ex.target}</span> sonini toping!</div>
           <div class="rounded-3xl bg-teal-50 border-2 border-teal-200 p-5 mb-5">
             <div id="g-nl-wrap">${renderNumberLineSvg(ex, game.nlVal).replace('handleNumberLineClick', 'handleGameNLClick')}</div>
-            <input type="range" class="nl-slider mt-2" min="${ex.min}" max="${ex.max}" step="${ex.step}" value="${game.nlVal}" oninput="game.nlVal=Number(this.value); drawGameLine();" />
+            <input type="range" class="nl-slider mt-2" min="${ex.min}" max="${ex.max}" step="${ex.step}" value="${game.nlVal}" id="g-nl-range" oninput="setGameLine(this.value)" />
           </div>
           <button onclick="submitGameLine()" class="btn-3d btn-teal px-10 py-3.5 rounded-2xl font-black text-base uppercase">Otish! 🎯</button>
         </div>
       `;
+    }
+
+    function setGameLine(v) {
+      game.nlVal = Number(v);
+      document.getElementById('g-nl-wrap').innerHTML = renderNumberLineSvg(game.currentQ, game.nlVal).replace('handleNumberLineClick', 'handleGameNLClick');
     }
 
     function handleGameNLClick(evt) {
@@ -2650,7 +2794,8 @@
       const snapped = Math.round((ex.min + ratio * (ex.max - ex.min)) / ex.step) * ex.step;
       game.nlVal = Math.max(ex.min, Math.min(ex.max, Math.round(snapped * 10) / 10));
       sfx.click();
-      drawGameLine();
+      document.getElementById('g-nl-range').value = game.nlVal;
+      setGameLine(game.nlVal);
     }
 
     function submitGameLine() {
@@ -2701,10 +2846,11 @@
 
     function finishMiniGame() {
       clearInterval(gameInterval);
+      if (game.mode === 'quickHeart') { closeGame(); return; }
       sfx.fanfare();
       launchConfetti(80);
-      const earnedStars = Math.max(5, Math.round(game.score / 4));
-      const earnedXp = Math.max(10, Math.round(game.score / 3));
+      const earnedStars = (game.score ? Math.max(5, Math.round(game.score / 4)) : 0);
+      const earnedXp = (game.score ? Math.max(10, Math.round(game.score / 3)) : 0);
       const subj = game.mode === 'engSpeed' ? 'english' : 'math';
       state.stars += earnedStars;
       addRewardXp(earnedXp, subj);
@@ -3017,7 +3163,7 @@
       const acc = state.totalAnswered > 0 ? Math.round((state.totalCorrect / state.totalAnswered) * 100) : 100;
       const doneTotal = Object.keys(state.completed).length;
       const myBadge = SHOP_ITEMS.badges.find(b => b.id === state.badge);
-      const avatars = ['🐼', '🦊', '🐯', '🦁', '🦉', '🚀', '🦄', '🐸'];
+      const avatars = ['🦉', '🦊', '🐼', '🐯', '🦁', '🚀', '🦄', '🐸'];
       const dayLabels = ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'];
 
       root.innerHTML = `
@@ -3247,7 +3393,7 @@
             if (!err && value) {
               try {
                 const cloud = JSON.parse(value);
-                if (cloud && typeof cloud.xp === 'number' && cloud.xp > state.xp) {
+                if (cloud && typeof cloud.xp === 'number' && ((cloud.updatedAt || 0) > (state.updatedAt || 0) || (!cloud.updatedAt && !state.updatedAt && cloud.xp > state.xp))) {
                   state = {
                     ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
                     ...cloud,
@@ -3268,6 +3414,8 @@
 
     initTelegramMiniApp();
     render();
+    flushing = flushResults().finally(() => { flushing = null; });
+    setInterval(syncChrome, 60000);
   </script>
 </body>
 </html>
