@@ -1168,7 +1168,7 @@
     GAME_VOCAB.push(...[["answer","javob"],["question","savol"],["science","fan (tabiiy)"],["library","kutubxona"],["journey","sayohat"],["quickly","tez"],["difficult","qiyin"],["between","orasida"],["decide","qaror qilmoq"],["discover","kashf qilmoq"],["island","orol"],["weather","ob-havo"],["always","har doim"],["borrow","qarzga olmoq"],["healthy","sog'lom"],["invent","ixtiro qilmoq"]].map(([en, uz]) => ({ en, uz })));
 
     // O'qituvchi uchun natijalar: Google Apps Script havolasini shu yerga qo'ying
-    const RESULTS_URL = '';
+    const RESULTS_URL = 'https://script.google.com/macros/s/AKfycbxTL84JztXo-JXXn4MT20nqIwxZhgLd_OlWPYMDB1zBO4g61-Ys4Qe6PboJSokNwnl5/exec';
     async function flushResults() {
       if (!RESULTS_URL) return;
       while (state.pending && state.pending.length) {
