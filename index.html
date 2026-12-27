@@ -347,6 +347,7 @@
     .topic .sym{width:52px;height:52px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;flex:none}
     .var{border:2px solid #E2E8F0;border-bottom-width:4px;border-radius:14px;padding:9px 4px;font-weight:900;font-size:14px}
     .var.done{background:#DCFCE7;border-color:#16A34A;color:#166534}
+    div:has(>#stat-streak),div:has(>#stat-hearts),div:has(>#lesson-hearts),#lesson-combo-badge{display:none!important}
   </style>
 </head>
 <body data-subject="math" data-theme="classic">
@@ -429,11 +430,11 @@
             <div title="Kunlik seriya (Streak)" onclick="switchTab('profile')" class="cursor-pointer flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-orange-50 border-2 border-orange-200 text-orange-600 font-black text-xs sm:text-sm tabular-nums hover:bg-orange-100 transition-colors">
               <span>🔥</span><span id="stat-streak">0</span>
             </div>
-            <div title="Yulduzlar (Do'kon uchun)" onclick="switchTab('shop')" class="cursor-pointer flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-600 font-black text-xs sm:text-sm tabular-nums hover:bg-amber-100 transition-colors">
+            <div title="Yulduzlar (Do'kon uchun)" class="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-amber-50 border-2 border-amber-200 text-amber-600 font-black text-xs sm:text-sm tabular-nums hover:bg-amber-100 transition-colors">
               <span>⭐</span><span id="stat-stars">0</span>
             </div>
-            <div title="Tajriba ballari (XP)" onclick="switchTab('league')" class="cursor-pointer flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-600 font-black text-xs sm:text-sm tabular-nums hover:bg-sky-100 transition-colors">
-              <span>⚡</span><span id="stat-xp">0</span>
+            <div title="O'rtacha ball" class="flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-sky-50 border-2 border-sky-200 text-sky-600 font-black text-xs sm:text-sm tabular-nums hover:bg-sky-100 transition-colors">
+              <span>📊</span><span id="stat-xp">0%</span>
             </div>
             <div title="Jonlar (Yuraklar)" onclick="openHeartsInfo()" class="cursor-pointer flex items-center gap-1 px-2.5 py-1.5 rounded-2xl bg-rose-50 border-2 border-rose-200 text-rose-600 font-black text-xs sm:text-sm tabular-nums hover:bg-rose-100 transition-colors">
               <span>❤️</span><span id="stat-hearts">5</span>
@@ -662,30 +663,22 @@
     // 2. MASCOT & SVG ICONS
     // =========================================================
     const MASCOT_SVG = `
-      <svg viewBox="0 0 64 64" class="w-full h-full p-1" fill="none">
-        <ellipse cx="32" cy="36" rx="22" ry="22" fill="#FFFFFF" fill-opacity="0.96"/>
-        <path d="M14 20 L20 9 L28 19 Z" fill="#FFFBEB"/>
-        <path d="M50 20 L44 9 L36 19 Z" fill="#FFFBEB"/>
-        <circle cx="24" cy="31" r="8" fill="#0F172A"/>
-        <circle cx="40" cy="31" r="8" fill="#0F172A"/>
-        <circle cx="24" cy="31" r="5" fill="#FFFFFF"/>
-        <circle cx="40" cy="31" r="5" fill="#FFFFFF"/>
-        <circle cx="25.5" cy="30.5" r="2.7" fill="#0F172A"/>
-        <circle cx="41.5" cy="30.5" r="2.7" fill="#0F172A"/>
-        <circle cx="26.5" cy="29.3" r="1.1" fill="#FFFFFF"/>
-        <circle cx="42.5" cy="29.3" r="1.1" fill="#FFFFFF"/>
-        <path d="M27 40 L37 40 L32 48 Z" fill="#FF7A00"/>
-        <ellipse cx="15" cy="40" rx="3.5" ry="2" fill="#FDA4AF" fill-opacity="0.7"/>
-        <ellipse cx="49" cy="40" rx="3.5" ry="2" fill="#FDA4AF" fill-opacity="0.7"/>
+      <svg viewBox="0 0 64 64" class="w-full h-full p-1">
+        <circle cx="15" cy="17" r="9" fill="#111827"/><circle cx="49" cy="17" r="9" fill="#111827"/>
+        <ellipse cx="32" cy="35" rx="25" ry="23" fill="#fff" stroke="#111827" stroke-width="1.5"/>
+        <ellipse cx="22" cy="32" rx="7" ry="9" fill="#111827" transform="rotate(35 22 32)"/><ellipse cx="42" cy="32" rx="7" ry="9" fill="#111827" transform="rotate(-35 42 32)"/>
+        <circle cx="23.500" cy="31" r="3.800" fill="#fff"/><circle cx="40.500" cy="31" r="3.800" fill="#fff"/>
+        <circle cx="24" cy="31.500" r="2.300" fill="#111827"/><circle cx="40" cy="31.500" r="2.300" fill="#111827"/>
+        <ellipse cx="32" cy="41" rx="4" ry="2.800" fill="#111827"/>
+        <path d="M26 46q6 6 12 0" fill="none" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="14" cy="43" r="3" fill="#FDA4AF"/><circle cx="50" cy="43" r="3" fill="#FDA4AF"/>
+        <path d="M32 13Q37 1 50 4Q45 14 32 13Z" fill="#22C55E"/>
       </svg>
     `;
 
     const NAV_ITEMS = [
       { id: 'missions', label: 'Missiyalar', icon: '🗺️' },
       { id: 'games',    label: "O'yinlar",   icon: '🎮' },
-      { id: 'league',   label: 'Reyting',    icon: '🏆' },
-      { id: 'shop',     label: "Do'kon",     icon: '🛍️' },
-      { id: 'profile',  label: 'Profil',     icon: '👤' }
     ];
 
     // =========================================================
@@ -1326,6 +1319,11 @@
       }, 1550);
     }
 
+    const avgScore = () => { const v = Object.values(state.completed); return v.length ? Math.round(v.reduce((a, c) => a + c.acc, 0) / v.length) : 0; };
+    // Har to'g'ri javob: A = 1, B = 2, C = 3 yulduzcha (eng yaxshi urinish saqlanadi)
+    const starRate = m => ({ A: 1, B: 2, C: 3 })[m.level] || ((m.tags || []).includes('PM') ? 2 : 1);
+    const totalStars = () => Object.entries(state.completed).reduce((a, [id, c]) => a + (c.st ?? (/^b\d+v/.test(id) ? Math.round(c.acc / 10) * 2 : 0)), 0);
+
     function getLevel(xp) {
       return Math.floor(xp / 150) + 1;
     }
@@ -1437,8 +1435,8 @@
       syncTelegramTheme();
 
       document.getElementById('stat-streak').textContent = state.streak;
-      document.getElementById('stat-stars').textContent = state.stars;
-      document.getElementById('stat-xp').textContent = state.xp;
+      document.getElementById('stat-stars').textContent = totalStars();
+      document.getElementById('stat-xp').textContent = avgScore() + '%';
       document.getElementById('stat-hearts').textContent = state.hearts;
 
       // Mascot slots
@@ -1694,12 +1692,60 @@
       root.innerHTML = `<div class="lvl">
           <button class="${pm ? '' : 'on'}" onclick="setMathLevel('begin')">Boshlovchilar</button>
           <button class="${pm ? 'on' : ''}" onclick="setMathLevel('pm')">Prezident maktabi</button></div>
-        <div class="font-extrabold text-sm text-slate-600 mb-3">Bugun: ${state.todayXp} / ${state.dailyGoal} XP</div>
+        
         ${getMistakes().length ? `<button onclick="startMistakes()" class="btn-3d btn-pink w-full py-3 rounded-2xl font-black mb-4">Xatolar ustida ishlash (${getMistakes().length})</button>` : ''}
         <div class="grid sm:grid-cols-2 gap-x-4">${body}</div>`;
     }
 
+    const ENG = (() => {
+      const words = s => s.split(',').map(w => w.split('='));
+      const V = {
+        b: ["cat=mushuk,dog=it,book=kitob,pen=ruchka,apple=olma,milk=sut,house=uy,sun=quyosh,water=suv,bread=non,red=qizil,blue=ko'k,mother=ona,father=ota,school=maktab,fish=baliq,tree=daraxt,hand=qo'l,eye=ko'z,door=eshik",
+            "weather=ob-havo,breakfast=nonushta,market=bozor,kitchen=oshxona,holiday=ta'til,clean=toza,early=erta,late=kech,busy=band,cheap=arzon,expensive=qimmat,strong=kuchli,weak=zaif,road=yo'l,mountain=tog',river=daryo,letter=xat,money=pul,friend=do'st,always=doimo",
+            "neighbour=qo'shni,journey=sayohat,healthy=sog'lom,dangerous=xavfli,borrow=qarz olmoq,lend=qarz bermoq,arrive=yetib kelmoq,forget=unutmoq,remember=eslamoq,decide=qaror qilmoq,careful=ehtiyotkor,quiet=sokin,noisy=shovqinli,enough=yetarli,almost=deyarli,between=orasida,together=birga,improve=yaxshilamoq,invite=taklif qilmoq,believe=ishonmoq"],
+        p: ["solve=yechmoq,compare=solishtirmoq,explain=tushuntirmoq,choose=tanlamoq,measure=o'lchamoq,count=sanamoq,answer=javob,question=savol,number=son,shape=shakl,correct=to'g'ri,wrong=noto'g'ri,add=qo'shmoq,divide=bo'lmoq,increase=ko'paymoq,decrease=kamaymoq,list=ro'yxat,rule=qoida,example=misol,task=topshiriq",
+            "knowledge=bilim,experiment=tajriba,environment=atrof-muhit,ancient=qadimiy,discover=kashf qilmoq,invent=ixtiro qilmoq,protect=himoya qilmoq,pollution=ifloslanish,planet=sayyora,research=tadqiqot,society=jamiyat,success=muvaffaqiyat,effort=harakat,skill=ko'nikma,goal=maqsad,behaviour=xulq,result=natija,reason=sabab,source=manba,value=qiymat",
+            "significant=muhim,approximately=taxminan,consequence=oqibat,evidence=dalil,conclude=xulosa qilmoq,predict=bashorat qilmoq,require=talab qilmoq,provide=ta'minlamoq,available=mavjud,opportunity=imkoniyat,challenge=sinov,achieve=erishmoq,contain=o'z ichiga olmoq,prevent=oldini olmoq,various=turli,reliable=ishonchli,efficient=samarali,influence=ta'sir,despite=qaramay,therefore=shuning uchun"]
+      };
+      const G = {
+        b: ["I ___ a pupil.|am|is|are|be;She ___ a cat.|has|have|is|are;They ___ friends.|are|is|am|be;This is ___ apple.|an|a|two|many;He ___ to school.|goes|go|going|gone;I have two ___.|books|book|a book|bookes;The dog is ___ the table.|under|at to|of|from;___ you like milk?|Do|Does|Is|Are;My father ___ a doctor.|is|are|am|be;We can ___.|swim|swims|swimming|swam",
+            "Yesterday I ___ football.|played|play|plays|playing;Look! She ___.|is reading|reads|read|reading;There ___ five chairs.|are|is|be|am;He ___ like fish.|doesn't|don't|isn't|not;Tom is ___ than Ali.|taller|tall|tallest|more tall;___ is your birthday?|When|Who|Which one|Whose;We ___ at home last night.|were|was|are|be;How ___ pens are there?|many|much|long|old;She ___ TV every evening.|watches|watch|watching|is watch;I ___ visit grandma tomorrow.|will|did|was|have",
+            "I have never ___ a camel.|seen|see|saw|seeing;If it is cold, I ___ a coat.|will wear|wore|wearing|would wore;He was sleeping when I ___.|came|come|comes|coming;This is the ___ day of my life.|best|better|good|most good;You ___ wash your hands before lunch.|must|can to|are|has;She has lived here ___ 2020.|since|for|from|at;I enjoy ___ books.|reading|read|to reading|reads;There isn't ___ sugar.|any|some|many|a;They ___ the house last year.|built|build|have built|builds;___ you ever been to Bukhara?|Have|Did|Are|Do"],
+        p: ["She ___ to school every day.|goes|go|going|gone;We ___ to Samarkand last summer.|went|go|gone|going;The boys ___ now.|are playing|play|played|plays;My bag is ___ than yours.|heavier|heavy|heaviest|more heavy;There ___ some milk.|is|are|be|am;___ you swim at five?|Could|Can|Are|Do;He is good ___ maths.|at|in|on|for;How ___ money do you have?|much|many|few|lot;I was born ___ May.|in|on|at|to;This is ___ book.|my sister's|my sisters book|sister my|of my sister's",
+            "By the time we came, he ___.|had left|has left|leaves|is leaving;If I ___ rich, I would travel.|were|am|will be|be;The letter ___ yesterday.|was sent|sent|is sending|has send;The film was ___ good that I cried.|so|such|too|very;She asked where I ___.|lived|do live|am living?|does live;I'm used to ___ early.|getting up|get up|got up|gets up;Neither Ali nor his friends ___ here.|are|is|was|be;The man ___ car was stolen is here.|whose|who|which|whom;You needn't ___.|hurry|to hurry|hurrying|hurried;I wish I ___ French.|spoke|speak|will speak|am speaking",
+            "Hardly ___ arrived when it rained.|had we|we had|did we|we have;If he had studied, he ___ passed.|would have|will have|had|would;Not only ___ sing, but she dances.|does she|she does|she|is she;The bridge is believed ___ in 1500.|to have been built|to build|being built|to be building;It's high time we ___.|left|leave|will leave|are leaving;She suggested ___ a taxi.|taking|to take|take|took;No sooner had he sat down ___ the phone rang.|than|when|then|that;I'd rather you ___ here.|didn't smoke|don't smoke|not smoke|won't smoke;The news ___ surprising.|is|are|were|have been;He denied ___ the window.|breaking|to break|break|broke"]
+      };
+      const mk = (prompt, a, wrong) => ({ type: 'mcq', prompt, answer: a, options: shuffle([a, ...wrong]), hint: "Diqqat bilan o'qing." });
+      const out = {};
+      for (const k of ['b', 'p']) {
+        const list = [];
+        ['A', 'B', 'C'].forEach((level, l) => {
+          const w = words(V[k][l]);
+          [w.slice(0, 10), w.slice(10), w.filter((_, i) => i % 2 === 0)].forEach((set, t) => {
+            const col = t === 2 ? 0 : 1;
+            list.push({ topic: "So'z boyligi", level, n: t + 1, exercises: set.map(x => mk(`"${x[1 - col]}" so'zining ${col ? "o'zbekcha" : 'inglizcha'} tarjimasi?`, x[col], shuffle(w.filter(y => y !== x)).slice(0, 3).map(y => y[col]))) });
+          });
+          list.push({ topic: 'Grammatika', level, n: 1, exercises: G[k][l].split(';').map(q => { const [p, a, ...r] = q.split('|'); return mk(p, a, r); }) });
+        });
+        out[k] = list.map(m => ({ ...m, id: `e${k}${m.level}${m.topic[0]}${m.n}`, title: `${m.topic}, ${m.level}${m.n}-test`, icon: '🇬🇧', tags: ['Test', m.level], xp: 40, stars: 15, free: true }));
+      }
+      return out;
+    })();
+    CURRICULUM.english.units.push({ id: 'e_begin', title: 'Boshlovchilar', subtitle: '', gradient: '', missions: ENG.b }, { id: 'e_pm', title: 'Prezident maktabi', subtitle: '', gradient: '', missions: ENG.p });
+
+    function setEngLevel(l) { sfx.click(); state.engLevel = l; saveState(); render(); }
+
+    function renderEnglishTab(root) {
+      const pm = state.engLevel === 'pm', done = id => state.completed[id];
+      const btn = (m, label) => `<button class="var w-full ${done(m.id) ? 'done' : ''}" onclick="startMission('${m.id}')">${escapeHtml(label)}${done(m.id) ? ` (${done(m.id).acc}%)` : ''}</button>`;
+      const body = ["So'z boyligi", 'Grammatika'].map(topic => `<section class="topic" style="--c:#0EA5E9"><h3 class="font-black text-lg mb-2">${topic}</h3>${[['A', 'Oson'], ['B', "O'rta"], ['C', 'Qiyin']].map(([lv, name]) => `<div class="font-extrabold text-sm mt-2 mb-1">${lv} daraja: ${name}</div><div class="grid grid-cols-3 gap-2">${ENG[pm ? 'p' : 'b'].filter(m => m.topic === topic && m.level === lv).map(m => btn(m, lv + m.n)).join('')}</div>`).join('')}</section>`).join('');
+      const extra = CURRICULUM.english.units.filter(u => pm ? u.id === 'pm_eng' : !['pm_eng', 'e_begin', 'e_pm'].includes(u.id)).flatMap(u => u.missions);
+      root.innerHTML = `<div class="lvl"><button class="${pm ? '' : 'on'}" onclick="setEngLevel('begin')">Boshlovchilar</button><button class="${pm ? 'on' : ''}" onclick="setEngLevel('pm')">Prezident maktabi</button></div>
+        <div class="grid sm:grid-cols-2 gap-x-4">${body}</div><h2 class="font-black text-xl my-4">Qo'shimcha mashqlar</h2><div class="grid gap-2">${extra.map(m => btn(m, m.title)).join('')}</div>`;
+    }
+
     function renderMissionsTab(root) {
+      if (state.subject !== 'math') return renderEnglishTab(root);
       if (state.subject === 'math') return renderMathTab(root);
       const curr = CURRICULUM[state.subject];
       const nextId = getNextMissionId(state.subject);
@@ -2504,7 +2550,7 @@
           lesson.missed.push(ex.prompt);
           lesson.mission.exercises.push(ex);
         }
-        if (!lesson.mission.free) state.hearts = Math.max(0, state.hearts - 1);
+        if (false) state.hearts = Math.max(0, state.hearts - 1);
         document.getElementById('lesson-hearts').textContent = state.hearts;
         document.getElementById('lesson-body').classList.add('shake-x');
         setTimeout(() => document.getElementById('lesson-body').classList.remove('shake-x'), 360);
@@ -2532,7 +2578,8 @@
       const prev = state.completed[lesson.mission.id];
       state.completed[lesson.mission.id] = {
         stars: Math.max(starsEarned, prev ? prev.stars : 0),
-        acc: Math.max(acc, prev ? prev.acc : 0)
+        acc: Math.max(acc, prev ? prev.acc : 0),
+        st: Math.max((lesson.total - lesson.wrong) * starRate(lesson.mission), prev?.st || 0)
       };
 
       // Update streak if first time today
@@ -2570,27 +2617,15 @@
 
       document.getElementById('lesson-body').innerHTML = `
         <div class="flex flex-col items-center justify-center text-center my-auto pop-in py-4">
-          <div class="w-28 h-28 rounded-3xl flex items-center justify-center mb-4 shadow-lg float-slow" style="background: linear-gradient(135deg, #FACC15 0%, #FF7A00 100%);">
+          <div class="w-28 h-28 rounded-3xl flex items-center justify-center mb-4 shadow-lg float-slow" style="background: linear-gradient(135deg, #BBF7D0 0%, #16A34A 100%);">
             <div class="w-24 h-24">${MASCOT_SVG}</div>
           </div>
-          <div class="text-4xl mb-2 tracking-wider">${'⭐'.repeat(starsEarned)}${'☆'.repeat(3 - starsEarned)}</div>
           <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-1">Missiya bajarildi! 🎉</h2>
-          <p class="text-sm font-bold text-slate-500 mb-6">${escapeHtml(lesson.mission.title)} muvaffaqiyatli yakunlandi.</p>
-          <div class="grid grid-cols-3 gap-3 w-full max-w-md mb-5">
-            <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3.5">
-              <div class="text-xs font-extrabold text-sky-600 uppercase">XP</div>
-              <div class="text-xl font-black text-sky-700 mt-1">+${xpEarned}</div>
-            </div>
-            <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5">
-              <div class="text-xs font-extrabold text-amber-600 uppercase">Yulduzlar</div>
-              <div class="text-xl font-black text-amber-700 mt-1">+${bonusStars}</div>
-            </div>
-            <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-3.5">
-              <div class="text-xs font-extrabold text-emerald-600 uppercase">Aniqlik</div>
-              <div class="text-xl font-black text-emerald-700 mt-1">${acc}%</div>
-            </div>
+          <p class="text-sm font-bold text-slate-500 mb-6">${escapeHtml(lesson.mission.title)}: ${acc}%</p>
+          <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+            <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-4"><div class="text-xs font-extrabold text-emerald-700">O'rtacha ball</div><div class="text-2xl font-black text-emerald-700 mt-1">${avgScore()}%</div></div>
+            <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-4"><div class="text-xs font-extrabold text-amber-700">Yulduzchalar</div><div class="text-2xl font-black text-amber-700 mt-1">+${(lesson.total - lesson.wrong) * starRate(lesson.mission)} ⭐</div><div class="text-xs font-bold text-amber-700">Jami: ${totalStars()}</div></div>
           </div>
-          <div class="text-xs font-extrabold text-slate-400">⏱️ Sarflangan vaqt: ${secs} soniya • 🔥 Seriya: ${state.streak} kun</div>
         </div>
       `;
     }
@@ -2723,7 +2758,7 @@
             <div>
               <div class="text-xs font-extrabold uppercase tracking-wider opacity-90">O'yinlar ligasi</div>
               <h2 class="text-xl sm:text-2xl font-black mt-0.5">O'ynab o'rganing! 🎮</h2>
-              <p class="text-xs sm:text-sm font-bold text-white/90 mt-1">Har bir o'yin sizga qo'shimcha XP va ⭐ yulduzlar olib keladi.</p>
+              <p class="text-xs sm:text-sm font-bold text-white/90 mt-1"></p>
             </div>
             <div class="text-5xl float-slow shrink-0 hidden sm:block">🏆</div>
           </div>
@@ -3029,10 +3064,6 @@
             <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-3.5">
               <div class="text-xs font-extrabold text-amber-600 uppercase">Yulduz</div>
               <div class="text-2xl font-black text-amber-700">+${earnedStars}</div>
-            </div>
-            <div class="rounded-2xl bg-sky-50 border-2 border-sky-200 p-3.5">
-              <div class="text-xs font-extrabold text-sky-600 uppercase">XP</div>
-              <div class="text-2xl font-black text-sky-700">+${earnedXp}</div>
             </div>
           </div>
           <div class="flex flex-col sm:flex-row gap-3 justify-center">
