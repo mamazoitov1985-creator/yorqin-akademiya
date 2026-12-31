@@ -1,0 +1,25 @@
+name: Singapur Akademiya Olimpiada 2027
+
+on:
+  schedule:
+    - cron: '50 13 1-3 1 *'
+    - cron: '4 14 1-3 1 *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Render serverini uygotish
+        shell: bash
+        run: |
+          set -eu
+          case "$(date -u +%F)" in
+            2027-01-0[123]) ;;
+            *) exit 0 ;;
+          esac
+          curl --fail --silent --show-error --retry 1 --max-time 110 "https://yorqin-akademiya.onrender.com/health"
