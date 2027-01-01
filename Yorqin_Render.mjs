@@ -211,7 +211,58 @@ const xUrl71=(s,payment=false)=>{
  if(payment&&!(process.env.XOLIS_HOSTS||'').toLowerCase().split(',').map(v=>v.trim()).includes(a.hostname))return ''
  return a.href}catch{return ''}
 }
-const xTerms71=()=>xUrl71(process.env.WEB_TERMS_URL)
+function offer711(){
+ const env=k=>(process.env['OFFER_'+k]||'').trim()
+ const fields=[['NAME','Xizmat ko‘rsatuvchi'],['STATUS','Maqom va faoliyat turi'],['ADDRESS','Pochta manzili'],['EMAIL','Elektron pochta'],['PHONE','Telefon'],['PERMIT','Ruxsat yoki litsenziya'],['DATE','Kuchga kirish sanasi']]
+ const date=env('DATE'),stamp=Date.parse(date+'T00:00:00Z')
+ const ok=env('APPROVED')==='1'&&fields.every(([k])=>env(k))&&/^\S+@\S+\.\S+$/.test(env('EMAIL'))&&/^\d{4}-\d\d-\d\d$/.test(date)&&Number.isFinite(stamp)&&new Date(stamp).toISOString().startsWith(date)&&stamp<=Date.now()+18000000
+ return {env,fields,ok,date}
+}
+const xTerms71=()=>{
+ const t=offer711(),root=xUrl71(url+'/oferta')
+ if(!t.ok||!root||(process.env.WEB_TERMS_URL?.trim()&&xUrl71(process.env.WEB_TERMS_URL.trim())!==root))return ''
+ return root+'?v='+t.date
+}
+function offerPage711(cfg){
+ const {env,fields,ok,date}=offer711()
+ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const money=n=>Number.isSafeInteger(n)&&n>0?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' so‘m':'Narx olinmadi'
+ const publicInfo=ok?fields.map(([k,label])=>'<dt>'+label+'</dt><dd>'+esc(env(k))+'</dd>').join(''):'<dd>Ijrochi rekvizitlari va kuchga kirish sanasi tasdiqlangach shu yerda e’lon qilinadi.</dd>'
+ return `<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ommaviy oferta · Singapur Akademiya</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#19264a;font:16px/1.65 system-ui,sans-serif}main,header{width:min(810px,94%);margin:auto}header,nav,.plans{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0;font-weight:750}header b{border-radius:12px;background:#5945c9;color:white;padding:6px 11px}article{background:white;border:1px solid #dee2ee;border-radius:24px;padding:clamp(18px,5vw,52px);margin-bottom:36px}h1,h2{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(32px,6vw,48px);margin:8px 0}h2{font-size:21px;margin:30px 0 10px}small,a{color:#4938ad;font-weight:700}a{text-underline-offset:4px}nav{gap:9px 20px;border-block:1px solid #e2e6f0;padding:14px 0}aside,.plans div{padding:14px 18px;border-radius:14px;background:#f0eeff}aside{background:#fff3d9;color:#724409;margin:18px 0}.plans div{flex:1 0 180px}.plans b{display:block;font-size:21px}dt{color:#566381;font-size:14px}dd{margin:0 0 9px;overflow-wrap:anywhere}p{margin:10px 0}footer{border-top:1px solid #ddd;padding-top:18px;margin-top:24px}@media print{body{background:white;font-size:11pt}article{padding:0;border:0}nav,footer{display:none}h2{break-after:avoid}p{orphans:3;widows:3}}
+</style></head><body><header><b>SA</b> Singapur Akademiya</header><main><article>
+<small>PRO OBUNA &nbsp; / &nbsp; VEB-SAYT</small><h1>Ommaviy oferta</h1>
+${ok?'<p>Tahrir sanasi · '+date+'</p>':'<aside><strong>Loyiha · tasdiqlanmagan</strong><br>Bu matn hozircha shartnoma tuzish taklifi hisoblanmaydi. To‘lov qilmang.</aside>'}
+${ok&&!xReady71()?'<aside>Yangi buyurtmalar hozir yopiq.</aside>':''}
+<nav><a href="#tarif">Tariflar</a><a href="#pay">To‘lov</a><a href="#refund">Pulni qaytarish</a><a href="#contact">Aloqa</a></nav>
+<h2 id="contact">1. Shartnoma taraflari</h2><dl>${publicInfo}</dl>
+<p>Yuqorida ko‘rsatilgan ijrochi ushbu shartlarni qabul qilgan voyaga yetgan, to‘liq muomala layoqatiga ega buyurtmachiga Pro xizmatini taqdim etadi. Buyurtmachi o‘zi yoki qonuniy vakili bo‘lgan bola uchun buyurtma beradi. Bu oferta faqat mustaqil veb-saytdagi buyurtmalarga tegishli.</p>
+<h2 id="tarif">2. Xizmat va narxlar</h2>
+<p>Pro tanlangan o‘quvchi hisobida qo‘shimcha testlar, mantiqiy mashqlar va Singapore Math topshiriqlaridan shaxsiy foydalanish imkonini beradi. Internet va platformaga kirish uchun Telegram hisobi zarur. Muayyan imtihon natijasi yoki maktabga qabul kafolatlanmaydi.</p>
+<div class="plans"><div>90 kunlik Pro<b>${money(cfg.quarter)}</b></div><div>365 kunlik Pro<b>${money(cfg.year)}</b></div></div>
+<p>Narx butun muddat uchun bir martalik. Avtomatik uzaytirish va takroriy pul yechish yo‘q. Bepul bo‘limlar uchun Pro talab qilinmaydi.</p>
+<h2>3. Buyurtma va shartnomani qabul qilish</h2>
+<p>Saytga bir martalik kod bilan kiring. O‘quvchi raqami, muddat va summani tekshiring. Shartlarga rozilikni belgilang va tarifni tasdiqlang. Sayt buyurtma raqamini beradi. Buyurtma yaratishning o‘zi pul yechishga olib kelmaydi.</p>
+<p>To‘lovgacha yangi buyurtmani «Bekor qilish» orqali qaytarib oling. Tugma ko‘rinmasa, ijrochiga yozing. O‘quvchi yoki muddatni almashtirish uchun eski buyurtmani bekor qilib, yangisini yarating. Boshqa o‘zgartirishlarni oldindan elektron pochta orqali taklif qiling. Ular taraflarning yozma kelishuvi bilan amal qiladi.</p>
+<p>Rozilik bildirilgan buyurtmaning to‘liq summasini to‘lash aksept hisoblanadi. Ijrochi akseptni olgan paytda shartnoma tuziladi. Akseptni chaqirib olish xabari ijrochiga akseptdan oldin yoki u bilan bir vaqtda yetib kelishi kerak. Keyingi murojaatlar 5-bo‘lim asosida ko‘riladi.</p>
+<h2 id="pay">4. To‘lov va kirishni ochish</h2>
+<p>Administrator buyurtmaga PAYNET Xolis hisobini biriktiradi. Saytdagi «Buyurtmalar» bo‘limini yangilang. Qabul qiluvchi va summa mos bo‘lsagina to‘lang. To‘lovdan so‘ng «To‘ladim»ni bosing. Bu xabar tekshiruvni boshlaydi. Ijrochi tushumni hamyonda tekshiradi va to‘lov kelib tushganidan keyin 24 soat ichida Pro xizmatini ochadi. Chekni saqlang. Ijrochi qonunda belgilangan tartibda to‘lov hujjatini taqdim etadi.</p>
+<p>Muddat xizmat ochilgan paytdan, faol Pro mavjud bo‘lsa, uning oxiridan hisoblanadi. Kirish ochilmasa, takroran pul to‘lamasdan ijrochiga yozing.</p>
+<h2 id="refund">5. Bekor qilish va pulni qaytarish</h2>
+<p>1-bo‘limdagi elektron pochtaga buyurtma raqami, to‘lov sanasi, summa, sabab va talabingizni yuboring. Zarur bo‘lsa, maxfiy ma’lumotlari berkitilgan chekni ilova qiling. Ijrochi tushum va xizmat holatini tekshiradi, qarori va hisob-kitobini elektron pochta orqali bildiradi.</p>
+<p>Takroriy to‘lovning ortiqcha qismi to‘liq qaytariladi. Ijrochi xizmatni belgilangan muddatda ochmagan bo‘lsa, buyurtmachi xizmatni ochishni yoki shartnomani bekor qilib pulni to‘liq qaytarishni talab qilishi mumkin. Xizmat nuqsonli bo‘lsa, kamchilikni bartaraf etish, narxni kamaytirish yoki qonunda nazarda tutilgan hollarda shartnomani bekor qilish talab qilinishi mumkin.</p>
+<p>Xizmat boshlanganidan keyingi boshqa bekor qilish talablari ko‘rsatilgan xizmat hajmi va qonunchilik asosida ko‘riladi. Mablag‘ qonunda belgilangan muddatlarda dastlabki to‘lov vositasiga, buning imkoni bo‘lmasa, taraflar kelishgan qonuniy usulda qaytariladi. Iste’molchining majburiy huquqlari saqlanadi.</p>
+<h2>6. Bolalar va maxfiylik</h2>
+<p>Voyaga yetmagan o‘quvchi ma’lumotlariga ishlov berishdan oldin qonuniy vakilning yozma, jumladan elektron hujjat shaklidagi roziligi olinishi kerak. Oferta katagiga belgi qo‘yish ushbu alohida rozilik o‘rnini bosmaydi.</p>
+<p>Hisob identifikatori, o‘quvchi raqami, tarif, buyurtma, rozilik qaydi va to‘lov holati xizmat ko‘rsatish, hisob yuritish hamda nizolarni hal qilish uchun ishlatiladi. Ma’lumotlaringiz bilan tanishish, tuzatish yoki qonunda ruxsat etilgan hollarda o‘chirish uchun ijrochiga yozing. Kirish kodini, karta PIN-kodini yoki SMS kodini hech kimga yubormang.</p>
+<h2>7. Foydalanish va javobgarlik</h2>
+<p>Buyurtmachi hisobini himoya qiladi. Topshiriqlarni huquq egasining ruxsatisiz qayta sotish yoki tarqatish mumkin emas, qonunda ruxsat etilgan hollar bundan mustasno. Ijrochi xizmatni kelishilgan hajmda taqdim etishi, texnik uzilishlarni bartaraf qilishi va murojaatlarni ko‘rib chiqishi shart.</p>
+<h2>8. Tahrirlar va nizolar</h2>
+<p>Oferta e’lon qilingan sanadan almashtirilguncha yoki qaytarib olinguncha amal qiladi. Yangilanish avval tuzilgan shartnoma shartlarini bir tomonlama o‘zgartirmaydi. Xizmat muddati tugashi bajarilmagan majburiyatlarni bekor qilmaydi. Nizo yuzasidan ijrochiga, vakolatli organga yoki sudga murojaat qilish mumkin. O‘zbekiston qonunchiligi qo‘llanadi.</p>
+<footer>Matnni saqlash uchun Ctrl + P tugmalarini bosing va PDF formatini tanlang.</footer></article></main></body></html>`
+}
+
 const xReady71=()=>!telegramTest&&process.env.XOLIS_ENABLED==='1'&&!!xTerms71()&&!!process.env.XOLIS_HOSTS?.trim()
 async function xSetup71(){
  await batch(
@@ -1380,9 +1431,20 @@ export const server=http.createServer(async(req,res)=>{
  if(!equalHeader(req.headers['x-weekly-key'],process.env.WEEKLY_KEY))return reply(403,{})
  checkWeek();void remind72().catch(()=>{});return reply(202,{ok:true})
  }
+ if((path==='/oferta'||path==='/oferta/')&&['GET','HEAD'].includes(req.method)){
+ res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
+ res.setHeader('X-Robots-Tag','noindex')
+ const v=new URL(req.url,'https://example.org').searchParams.get('v')
+ if(v&&(!offer711().ok||v!==offer711().date))return reply(410,'<meta charset="utf-8">Tahrir o‘zgardi. <a href="/oferta">Joriy ofertani oching</a>.',true)
+ try{
+ const cfg=await subConfig()
+ if(![cfg.quarter,cfg.year].every(n=>Number.isSafeInteger(n)&&n>0))throw Error()
+ return reply(200,offerPage711(cfg),true)
+ }catch{return reply(503,'<meta charset="utf-8">Tariflar vaqtincha yuklanmadi. To‘lov qilmang. Keyinroq qayta urinib ko‘ring.',true)}
+ }
  if(path==='/pro'&&req.method==='GET'){
  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
- return reply(200,read('web71.html'),true)
+ return reply(200,read('web71.html').replace('</form>','</form><p><a href="/oferta" target="_blank" rel="noopener">Ommaviy oferta</a></p>'),true)
  }
  if(path==='/web71')return await xWeb71(req,reply)
  if(path==='/health'&&req.method==='GET')return reply(200,{ok:true})
