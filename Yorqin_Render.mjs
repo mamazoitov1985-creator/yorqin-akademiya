@@ -593,26 +593,59 @@ const subBaseSql=alias=>`MAX(?,${subEnd(alias)})`
 const subDate=x=>new Date(x).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
 const subCount=topic=>run('INSERT INTO pro_counts VALUES(?,1) ON CONFLICT(topic) DO UPDATE SET n=n+1',topic)
 const helpSub={text:'💬 Administratorga yozish',callback_data:'support_write'}
-async function linkRequest80(uid,data){
+const phone80=new Map()
+const stopPhone80='❌ Bekor qilish'
+function clearPhone80(uid,s){
+ if(s&&phone80.get(uid)===s){clearTimeout(s.timer);phone80.delete(uid)}
+}
+function askPhone80(uid,prefix=''){
+ clearPhone80(uid,phone80.get(uid))
+ const s={expires:Date.now()+600000,key:randomBytes(6).toString('hex')}
+ s.timer=setTimeout(()=>clearPhone80(uid,s),600000).unref()
+ phone80.set(uid,s)
+ return {method:'sendMessage',chat_id:uid,text:prefix+'Tariflarni ko‘rish uchun o‘z Telegram raqamingizni botga ulashing. Tarif tanlasangiz, raqamingiz va tanlovingiz to‘lov havolasi so‘rovi bilan administratorga yuboriladi.\n\nSMS kod yoki karta ma’lumotlarini yubormang.',reply_markup:{keyboard:[[{text:'TELEFON RAQAMINI ULASHISH',request_contact:true}],[{text:stopPhone80}]],resize_keyboard:true,one_time_keyboard:true}}
+}
+function endPhone80(uid,text){
+ clearPhone80(uid,phone80.get(uid))
+ return {method:'sendMessage',chat_id:uid,text,reply_markup:{remove_keyboard:true}}
+}
+async function gotPhone80(uid,m){
+ const s=phone80.get(uid)
+ if(!s||s.expires<=Date.now())return endPhone80(uid,'Faol so‘rov yo‘q. /yozish orqali «TO‘LOV HAVOLASINI OLISH»ni tanlang.')
+ const digits=String(m.contact.phone_number||'').replace(/[ ()-]/g,'').replace(/^\+/,'')
+ if(m.forward_origin||m.contact.user_id!==m.from.id||!/^[1-9]\d{6,14}$/.test(digits))return askPhone80(uid,'Faqat o‘z raqamingizni pastdagi tugma orqali ulashing.\n\n')
+ s.number='+'+digits
+ const result=await linkRequest80(uid,'show',s)
+ await call('sendMessage',{chat_id:uid,text:'✅ Telefon raqamingiz qabul qilindi.',reply_markup:{remove_keyboard:true}}).catch(()=>{})
+ return result
+}
+async function linkRequest80(uid,data,s=phone80.get(uid)){
+ if(data==='link80')return askPhone80(uid)
+ if(!s||Date.now()>=s.expires)return askPhone80(uid,'Avvalgi so‘rov muddati tugagan.\n\n')
+ if(data==='link80_cancel_'+s.key)return endPhone80(uid,'So‘rov bekor qilindi.')
+ if(!s.number||data!=='show'&&!data.endsWith('_'+s.key))return msg66(uid,'Joriy so‘rovdagi tugmalardan foydalaning.',[[{text:'Qayta boshlash',callback_data:'link80'}]])
+
  const c=await subConfig()
  const plans=[3,12].map(months=>{
  const price=months===3?c.quarter:c.year
- return {text:months+' oy — '+subPrice(price),callback_data:'link80_'+months+'_'+price}
+ return {text:months+' oy — '+subPrice(price),callback_data:'link80_'+months+'_'+price+'_'+s.key}
  })
- const back=[{text:'‹ Orqaga',callback_data:'sub_5'}]
+ const back=[{text:stopPhone80,callback_data:'link80_cancel_'+s.key}]
  const pick=plans.find(p=>p.callback_data===data)
- if(!pick)return msg66(uid,(data==='link80'?'':'Narx yangilandi. ')+ 'Pro obuna muddatini tanlang. Tanlovingiz administratorga yuboriladi. Hozir pul yechilmaydi.',[...plans.map(p=>[p]),back])
+ if(phone80.get(uid)!==s||Date.now()>=s.expires)return msg66(uid,'So‘rov eskirdi. /yozish orqali qayta boshlang.')
+ if(!pick)return msg66(uid,(data==='show'?'':'Narx yangilandi. ')+ 'Pro obuna muddatini tanlang. Tanlangan tarif va telefon raqamingiz administratorga yuboriladi. Hozir pul yechilmaydi.',[...plans.map(p=>[p]),back])
  const now=Date.now(),menu=[[helpSub],[{text:'‹ Barcha savollar',callback_data:'sub_menu'}]]
  const claim=await run('INSERT INTO sa_link80(uid,stamp) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET stamp=excluded.stamp WHERE sa_link80.stamp<=?',uid,now,now-60000)
  if(!claim.changes)return msg66(uid,'So‘rovingiz qayta yuborilmadi. Oldingi xabarni tekshiring yoki bir daqiqadan so‘ng qayta urinib ko‘ring.',menu)
  const results=await Promise.allSettled([...new Set(admins)].map(async aid=>{
- const sent=await call('sendMessage',{chat_id:aid,text:'🔔 To‘lov havolasi so‘rovi\nPro · '+pick.text+'\nFoydalanuvchi ID · '+uid+'\n\n⏳ Foydalanuvchi to‘lov havolasini kutmoqda.\nJavob berish uchun shu xabarga Reply bosing.'})
+ const sent=await call('sendMessage',{chat_id:aid,text:'🔔 To‘lov havolasi so‘rovi\nPro · '+pick.text+'\nFoydalanuvchi ID · '+uid+'\nTelefon · '+s.number+'\n\n⏳ Foydalanuvchi to‘lov havolasini kutmoqda.\nJavob berish uchun shu xabarga Reply bosing.'})
  await run('INSERT OR REPLACE INTO sa_support_reply(aid,mid,student,stamp) VALUES(?,?,?,?)',aid,sent.message_id,uid,now)
  }))
  if(!results.some(r=>r.status==='fulfilled')){
  await run('DELETE FROM sa_link80 WHERE uid=? AND stamp=?',uid,now)
  return msg66(uid,'So‘rov yetkazilgani tasdiqlanmadi. Qayta urinib ko‘ring yoki administratorga yozing.',[[pick],[helpSub],back])
  }
+ clearPhone80(uid,s)
  return msg66(uid,'✅ '+pick.text+'\nSo‘rovingiz administratorga yuborildi.\n\n⏳ Iltimos, to‘lov havolasini kuting. Administrator shu chatda javob beradi.',menu)
 }
 async function subHelp(uid,i=-1){
@@ -901,7 +934,7 @@ async function handleUpdate(req,reply){
  if(m?.chat?.type==='private'&&m.chat.id===m.from?.id&&!m.from?.is_bot&&(m.successful_payment||m.refunded_payment)){if(await pay70Message(m))return reply(200,{ok:true})}
  if(iq?.id&&iq.from&&!iq.from.is_bot)return reply(200,inline79(iq))
  if(cb){
- if(!/^(?:try69|iq66_v(?:[a-f0-9]{12}|z[1-9a-f][a-f0-9]{10})_[0-2]_[0-2]|iq65_[a-f0-9]{12}_[0-3]_[0-2]|support_write|link80(?:_(?:3|12)_[0-9]{1,12})?|sub_[0-5]|sub_menu|(?:erase64|confirm64|cancel64)_[0-9]+)$/.test(cb.data)||cb.message?.chat?.type!=='private'||cb.message.chat.id!==cb.from?.id||cb.from.is_bot)return reply(200,{ok:true})
+ if(!/^(?:try69|iq66_v(?:[a-f0-9]{12}|z[1-9a-f][a-f0-9]{10})_[0-2]_[0-2]|iq65_[a-f0-9]{12}_[0-3]_[0-2]|support_write|link80(?:_(?:(?:3|12)_[0-9]{1,12}|cancel)(?:_[a-f0-9]{12})?)?|sub_[0-5]|sub_menu|(?:erase64|confirm64|cancel64)_[0-9]+)$/.test(cb.data)||cb.message?.chat?.type!=='private'||cb.message.chat.id!==cb.from?.id||cb.from.is_bot)return reply(200,{ok:true})
  }else if(m?.chat?.type!=='private'||m.from?.is_bot||m.chat.id!==m.from?.id||!Number.isSafeInteger(m.from?.id))return reply(200,{ok:true})
  const accepted=await run('INSERT OR IGNORE INTO received VALUES(?,?)',id,Date.now())
  if(!accepted.changes)return reply(200,{ok:true})
@@ -923,6 +956,8 @@ async function handleUpdate(req,reply){
  }
  const cmd=m.text?.trim().split(/[ @\n]/)[0]
  const uid=String(m.chat.id)
+ if(m.contact)return reply(200,await gotPhone80(uid,m))
+ if(m.text===stopPhone80||cmd==='/bekor'&&phone80.has(uid))return reply(200,endPhone80(uid,'So‘rov bekor qilindi.'))
  if(cmd==='/webcode')return reply(200,await xCode71(uid))
  if(cmd==='/testpay'||cmd==='/buypro')return reply(200,await subHelp(uid))
 
