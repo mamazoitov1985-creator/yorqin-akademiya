@@ -221,7 +221,7 @@ function offer711(){
 const xTerms71=()=>{
  const t=offer711(),root=xUrl71(url+'/oferta')
  if(!t.ok||!root||(process.env.WEB_TERMS_URL?.trim()&&xUrl71(process.env.WEB_TERMS_URL.trim())!==root))return ''
- return root+'?v='+t.date
+ return root+'?v='+t.date+'-r2'
 }
 function offerPage711(cfg){
  const {env,fields,ok,date}=offer711()
@@ -233,13 +233,13 @@ function offerPage711(cfg){
 *{box-sizing:border-box}body{margin:0;background:#f3f5fb;color:#19264a;font:16px/1.65 system-ui,sans-serif}main,header{width:min(810px,94%);margin:auto}header,nav,.plans{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0;font-weight:750}header b{border-radius:12px;background:#5945c9;color:white;padding:6px 11px}article{background:white;border:1px solid #dee2ee;border-radius:24px;padding:clamp(18px,5vw,52px);margin-bottom:36px}h1,h2{line-height:1.2;letter-spacing:-.03em}h1{font-size:clamp(32px,6vw,48px);margin:8px 0}h2{font-size:21px;margin:30px 0 10px}small,a{color:#4938ad;font-weight:700}a{text-underline-offset:4px}nav{gap:9px 20px;border-block:1px solid #e2e6f0;padding:14px 0}aside,.plans div{padding:14px 18px;border-radius:14px;background:#f0eeff}aside{background:#fff3d9;color:#724409;margin:18px 0}.plans div{flex:1 0 180px}.plans b{display:block;font-size:21px}dt{color:#566381;font-size:14px}dd{margin:0 0 9px;overflow-wrap:anywhere}p{margin:10px 0}footer{border-top:1px solid #ddd;padding-top:18px;margin-top:24px}@media print{body{background:white;font-size:11pt}article{padding:0;border:0}nav,footer{display:none}h2{break-after:avoid}p{orphans:3;widows:3}}
 </style></head><body><header><b>SA</b> Singapur Akademiya</header><main><article>
 <small>PRO OBUNA &nbsp; / &nbsp; VEB-SAYT</small><h1>Ommaviy oferta</h1>
-${ok?'<p>Tahrir sanasi · '+date+'</p>':'<aside><strong>Loyiha · tasdiqlanmagan</strong><br>Bu matn hozircha shartnoma tuzish taklifi hisoblanmaydi. To‘lov qilmang.</aside>'}
+${ok?'<p>Tahrir sanasi · '+date+' · 2-tahrir</p>':'<aside><strong>Loyiha · tasdiqlanmagan</strong><br>Bu matn hozircha shartnoma tuzish taklifi hisoblanmaydi. To‘lov qilmang.</aside>'}
 ${ok&&!xReady71()?'<aside>Yangi buyurtmalar hozir yopiq.</aside>':''}
 <nav><a href="#tarif">Tariflar</a><a href="#pay">To‘lov</a><a href="#refund">Pulni qaytarish</a><a href="#contact">Aloqa</a></nav>
 <h2 id="contact">1. Shartnoma taraflari</h2><dl>${publicInfo}</dl>
-<p>Yuqorida ko‘rsatilgan ijrochi ushbu shartlarni qabul qilgan voyaga yetgan, to‘liq muomala layoqatiga ega buyurtmachiga Pro xizmatini taqdim etadi. Buyurtmachi o‘zi yoki qonuniy vakili bo‘lgan bola uchun buyurtma beradi. Bu oferta faqat mustaqil veb-saytdagi buyurtmalarga tegishli.</p>
+<p>Yuqorida ko‘rsatilgan ijrochi ushbu shartlarni qabul qilgan voyaga yetgan, to‘liq muomala layoqatiga ega buyurtmachiga Pro xizmatini taqdim etadi. Buyurtmachi o‘zi yoki qonuniy vakili bo‘lgan bola uchun buyurtma beradi.</p>
 <h2 id="tarif">2. Xizmat va narxlar</h2>
-<p>Pro tanlangan o‘quvchi hisobida qo‘shimcha testlar, mantiqiy mashqlar va Singapore Math topshiriqlaridan shaxsiy foydalanish imkonini beradi. Internet va platformaga kirish uchun Telegram hisobi zarur. Muayyan imtihon natijasi yoki maktabga qabul kafolatlanmaydi.</p>
+<p>Pro tanlangan o‘quvchi hisobida qo‘shimcha testlar, mantiqiy mashqlar va Singapore Math topshiriqlaridan shaxsiy foydalanish imkonini beradi. Internet va platformaga kirish uchun Telegram hisobi zarur. Muayyan imtihon natijasi yoki maktabga qabul kafolatlanmaydi. Biroq ayrim hollarda ijrochining tashabbusi bilan tomonlar alohida shartnoma tuzishlari mumkin. Ushbu shartnomada o‘quvchi reklama matnida ko‘rsatilgan maktabga kirish imtihonidan o‘ta olmasa, yillik Pro obunasi uchun to‘langan pulni qaytarish shartlari belgilanadi.</p>
 <div class="plans"><div>90 kunlik Pro<b>${money(cfg.quarter)}</b></div><div>365 kunlik Pro<b>${money(cfg.year)}</b></div></div>
 <p>Narx butun muddat uchun bir martalik. Avtomatik uzaytirish va takroriy pul yechish yo‘q. Bepul bo‘limlar uchun Pro talab qilinmaydi.</p>
 <h2>3. Buyurtma va shartnomani qabul qilish</h2>
@@ -1435,7 +1435,7 @@ export const server=http.createServer(async(req,res)=>{
  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
  res.setHeader('X-Robots-Tag','noindex')
  const v=new URL(req.url,'https://example.org').searchParams.get('v')
- if(v&&(!offer711().ok||v!==offer711().date))return reply(410,'<meta charset="utf-8">Tahrir o‘zgardi. <a href="/oferta">Joriy ofertani oching</a>.',true)
+ if(v&&(!offer711().ok||v!==offer711().date+'-r2'))return reply(410,'<meta charset="utf-8">Tahrir o‘zgardi. <a href="/oferta">Joriy ofertani oching</a>.',true)
  try{
  const cfg=await subConfig()
  if(![cfg.quarter,cfg.year].every(n=>Number.isSafeInteger(n)&&n>0))throw Error()
