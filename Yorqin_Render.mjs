@@ -297,6 +297,11 @@ async function xSetup71(){
  if(!await exists())try{await run('ALTER TABLE sa71_web ADD COLUMN '+name+' '+type)}catch(e){if(!await exists())throw e}
  }
 }
+async function cabinet82(uid){
+ const key=randomBytes(32).toString('hex').toUpperCase()
+ await run('INSERT INTO sa71_access(uid,code,expires) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET code=excluded.code, expires=excluded.expires',uid,xHash71(key),Date.now()+600000)
+ return {inline_keyboard:[[{text:'SHAXSIY KABINETGA KIRISH',url:url+'/pro#open='+key}]]}
+}
 async function xCode71(uid){
  const key=randomBytes(8).toString('hex').toUpperCase()
  await run('INSERT INTO sa71_access(uid,code,expires) VALUES(?,?,?) ON CONFLICT(uid) DO UPDATE SET code=excluded.code, expires=excluded.expires',uid,xHash71(key),Date.now()+600000)
@@ -309,7 +314,14 @@ const xAlert71=text=>admins.forEach(a=>xTell71(a,text))
 let xRate71=0
 setInterval(()=>{xRate71=0},60000).unref()
 function page81(h){
- return h.replace(" $('reload').onclick", ` if(d.bills?.length&&$('plans')){
+ return h.replace("if(session)act('info')",`const open82=location.hash.startsWith('#open=')
+if(open82){
+ const code=location.hash.slice(6)
+ history.replaceState(null,'',location.pathname)
+ clearSession()
+ if(/^[A-F0-9]{64}$/.test(code))act('login',{code})
+ else $('msg').textContent='Kirish havolasi xato. Botga /webcode yuboring.'
+}else if(session)act('info')`).replace(" $('reload').onclick", ` if(d.bills?.length&&$('plans')){
  const banner=document.createElement('p')
  banner.style.cssText='background:#d8f8ea;color:#084734;padding:14px;border-radius:12px;font-weight:700'
  banner.textContent='PAYNET Xolis havolasi tayyor. O‘quvchini tanlang va oferta bilan tanishing. Rozilik bildirgach, tayyor tarifni tasdiqlang.'
@@ -328,10 +340,10 @@ async function xWeb71(req,reply){
  const now=Date.now(),fail=m=>reply(200,xFail71(m))
  if(b?.op==='login'){
  const key=String(b.code||'').trim().toUpperCase()
- if(!/^[A-F0-9]{16}$/.test(key)||++xRate71>100)return fail('Kodni tekshiring yoki bir daqiqadan keyin urining.')
+ if(!/^(?:[A-F0-9]{16}|[A-F0-9]{64})$/.test(key)||++xRate71>100)return fail('Kodni tekshiring yoki bir daqiqadan keyin urining.')
  const session=pay70Id()
  const row=await one('UPDATE sa71_access SET session=?,until_ms=?,code=NULL WHERE code=? AND expires>? RETURNING uid',xHash71(session),now+3600000,xHash71(key),now)
- if(!row)return fail('Kod eskirgan yoki ishlatilgan. Yangi kod oling.')
+ if(!row)return fail('Kirish muddati tugagan yoki tugma ishlatilgan. Botga /webcode yuborib, yangi kod oling.')
  return reply(200,{ok:true,session})
  }
  const sk=req.headers['x-web-session']
@@ -642,7 +654,7 @@ async function billReply81(uid,m){
  if(!a.changes)return note('Bu havola yoki so‘rov avval ishlatilgan.')
  await run("UPDATE OR IGNORE sa71_web SET link=?,operator=?,changed=?,state='linked' WHERE owner=? AND student=? AND state='new' AND provider='xolis' AND terms=? AND days=? AND amount=?",link,uid,Date.now(),row.owner,row.owner,xTerms71(),row.days,row.amount)
  let notified=true
- try{await call('sendMessage',{chat_id:row.owner,text:'✅ To‘lov havolangiz saytdagi shaxsiy kabinetingizda tayyor.'})}catch{notified=false}
+ try{await call('sendMessage',{chat_id:row.owner,protect_content:true,text:'✅ To‘lov havolangiz tayyor.\n\nKabinetga kirish tugmasi bir marta, 10 daqiqa davomida ishlaydi. Havolani boshqalarga bermang. Yangi kirish kodi uchun /webcode yuboring.',reply_markup:await cabinet82(row.owner)})}catch{notified=false}
  return note('✅ Havola shaxsiy kabinetga joylandi. ID · '+row.owner+' · '+subPrice(row.amount)+(notified?'':'\nTelegram xabarnomasi yetkazilmadi.'))
 }
 const phone80=new Map()
@@ -655,7 +667,7 @@ function askPhone80(uid,prefix=''){
  const s={expires:Date.now()+600000,key:randomBytes(6).toString('hex')}
  s.timer=setTimeout(()=>clearPhone80(uid,s),600000).unref()
  phone80.set(uid,s)
- return {method:'sendMessage',chat_id:uid,text:prefix+'Tariflarni ko‘rish uchun o‘z Telegram raqamingizni botga ulashing. Tarif tanlasangiz, raqamingiz va tanlovingiz to‘lov havolasi so‘rovi bilan administratorga yuboriladi.\n\nSMS kod yoki karta ma’lumotlarini yubormang.',reply_markup:{keyboard:[[{text:'TELEFON RAQAMINI ULASHISH',request_contact:true}],[{text:stopPhone80}]],resize_keyboard:true,one_time_keyboard:true}}
+ return {method:'sendMessage',chat_id:uid,text:prefix+'Telefon raqamingizni yozib yuboring. Masalan, +998 90 123 45 67.\n\nTarif tanlasangiz, raqamingiz administratorga yuboriladi. SMS kod va karta raqamini yubormang. Bekor qilish uchun /bekor ni bosing.',reply_markup:{remove_keyboard:true}}
 }
 function endPhone80(uid,text){
  clearPhone80(uid,phone80.get(uid))
@@ -664,9 +676,11 @@ function endPhone80(uid,text){
 async function gotPhone80(uid,m){
  const s=phone80.get(uid)
  if(!s||s.expires<=Date.now())return endPhone80(uid,'Faol so‘rov yo‘q. /yozish orqali «TO‘LOV HAVOLASINI OLISH»ni tanlang.')
- const digits=String(m.contact.phone_number||'').replace(/[ ()-]/g,'').replace(/^\+/,'')
- if(m.forward_origin||m.contact.user_id!==m.from.id||!/^[1-9]\d{6,14}$/.test(digits))return askPhone80(uid,'Faqat o‘z raqamingizni pastdagi tugma orqali ulashing.\n\n')
- s.number='+'+digits
+ const text=(m.text||'').trim()
+ const compact=text.replace(/[ ()-]/g,'')
+ const number=/^\d{9}$/.test(compact)?'+998'+compact:/^998\d{9}$/.test(compact)?'+'+compact:compact
+ if(m.forward_origin||!/^\+[1-9]\d{7,14}$/.test(number)||number.startsWith('+998')&&number.length!==13)return askPhone80(uid,'Raqamni tekshiring.\n\n')
+ s.number=number
  const result=await linkRequest80(uid,'show',s)
  await call('sendMessage',{chat_id:uid,text:'✅ Telefon raqamingiz qabul qilindi.',reply_markup:{remove_keyboard:true}}).catch(()=>{})
  return result
@@ -692,7 +706,7 @@ async function linkRequest80(uid,data,s=phone80.get(uid)){
  const bill=pay70Id().slice(0,16)
  await run("INSERT INTO sa_bill81(id,owner,days,amount,created) VALUES(?,?,?,?,?)",bill,uid,data.split('_')[1]==='3'?90:365,Number(data.split('_')[2]),now)
  const results=await Promise.allSettled([...new Set(admins)].map(async aid=>{
- const sent=await call('sendMessage',{chat_id:aid,text:'🔔 To‘lov havolasi so‘rovi\nPro · '+pick.text+'\nFoydalanuvchi ID · '+uid+'\nTelefon · '+s.number+'\n\n⏳ Foydalanuvchi to‘lov havolasini kutmoqda.\nHavolani faqat quyidagi tugma orqali shaxsiy kabinetga joylang.',reply_markup:{inline_keyboard:[[{text:'TO‘LOV HAVOLASINI YUBORISH',callback_data:'bill81_'+bill}]]}})
+ const sent=await call('sendMessage',{chat_id:aid,text:'🔔 To‘lov havolasi so‘rovi\nPro · '+pick.text+'\nFoydalanuvchi ID · '+uid+'\nTelefon (foydalanuvchi kiritgan) · '+s.number+'\n\n⏳ Foydalanuvchi to‘lov havolasini kutmoqda.\nHavolani faqat quyidagi tugma orqali shaxsiy kabinetga joylang.',reply_markup:{inline_keyboard:[[{text:'TO‘LOV HAVOLASINI YUBORISH',callback_data:'bill81_'+bill}]]}})
  await run('INSERT OR REPLACE INTO sa_support_reply(aid,mid,student,stamp) VALUES(?,?,?,?)',aid,sent.message_id,uid,now)
  }))
  if(!results.some(r=>r.status==='fulfilled')){
@@ -1016,8 +1030,10 @@ async function handleUpdate(req,reply){
  if(result81)return reply(200,result81)
  if(/https?:/i.test(m.text||m.caption||'')&&m.reply_to_message.reply_markup?.inline_keyboard?.flat().some(x=>x.callback_data?.startsWith('bill81_')))return reply(200,msg66(uid,'Havola yuborilmadi. So‘rov ostidagi tugmani bosing.'))
  }
- if(m.contact)return reply(200,await gotPhone80(uid,m))
  if(m.text===stopPhone80||cmd==='/bekor'&&phone80.has(uid))return reply(200,endPhone80(uid,'So‘rov bekor qilindi.'))
+ if(m.contact)return reply(200,endPhone80(uid,'Kontakt kerak emas. /yozish orqali so‘rovni oching va raqamni matn shaklida yuboring.'))
+ if(phone80.has(uid)&&!phone80.get(uid).number&&!m.text?.startsWith('/'))return reply(200,await gotPhone80(uid,m))
+ if(cmd?.startsWith('/')&&phone80.has(uid))clearPhone80(uid,phone80.get(uid))
  if(cmd==='/webcode')return reply(200,await xCode71(uid))
  if(cmd==='/testpay'||cmd==='/buypro')return reply(200,await subHelp(uid))
 
