@@ -96,6 +96,9 @@ CREATE TABLE IF NOT EXISTS pro_pass(k TEXT PRIMARY KEY,uid TEXT,days INTEGER,iss
 CREATE INDEX IF NOT EXISTS pro_owner ON pro_pass(uid,ends);
 CREATE INDEX IF NOT EXISTS pro_ends ON pro_pass(ends);
 CREATE TABLE IF NOT EXISTS pro_counts(topic TEXT PRIMARY KEY,n INTEGER);
+CREATE TABLE IF NOT EXISTS sa_bill81(id TEXT PRIMARY KEY,owner TEXT NOT NULL,days INTEGER NOT NULL,amount INTEGER NOT NULL,created INTEGER NOT NULL,link TEXT UNIQUE,aid TEXT);
+CREATE TABLE IF NOT EXISTS sa_prompt81(aid TEXT,mid INTEGER,bill TEXT,expires INTEGER,PRIMARY KEY(aid,mid));
+CREATE INDEX IF NOT EXISTS sa_bill_by_owner81 ON sa_bill81(owner,created);
 CREATE TABLE IF NOT EXISTS sa_link80(uid TEXT PRIMARY KEY,stamp INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS sa_support_reply(aid TEXT,mid INTEGER,student TEXT,stamp INTEGER,PRIMARY KEY(aid,mid));
  CREATE TABLE IF NOT EXISTS sa_support_draft(uid TEXT PRIMARY KEY,expires INTEGER,last INTEGER DEFAULT 0);
@@ -305,6 +308,19 @@ const xTell71=(uid,text)=>{void call('sendMessage',{chat_id:uid,text}).catch(()=
 const xAlert71=text=>admins.forEach(a=>xTell71(a,text))
 let xRate71=0
 setInterval(()=>{xRate71=0},60000).unref()
+function page81(h){
+ return h.replace(" $('reload').onclick", ` if(d.bills?.length&&$('plans')){
+ const banner=document.createElement('p')
+ banner.style.cssText='background:#d8f8ea;color:#084734;padding:14px;border-radius:12px;font-weight:700'
+ banner.textContent='PAYNET Xolis havolasi tayyor. O‘quvchini tanlang va oferta bilan tanishing. Rozilik bildirgach, tayyor tarifni tasdiqlang.'
+ $('ask80').before(banner)
+ $('ask80').hidden=true
+ $('tariff80').hidden=false
+ }
+ $('reload').onclick`).replace(" btn.onclick=()=>{", ` const bill=d.bills?.find(x=>x.days===days)
+ if(bill)btn.innerHTML=btn.innerHTML.replace('Havolani so‘rash →','Tayyor havolani ochish →')
+ btn.onclick=()=>{`).replace("const extra={}","const extra=bill?{bill:bill.id}:{}")
+}
 async function xWeb71(req,reply){
  if(req.method!=='POST'||req.headers.origin!==url||req.headers['content-type']!=='application/json')return reply(403,{})
  let raw='';req.setEncoding('utf8');for await(const c of req){raw+=c;if(raw.length>2400)return reply(413,{})}
@@ -339,15 +355,19 @@ async function xWeb71(req,reply){
  const t=(await xTargets71(uid)).find(x=>x.person===b.person)
  if(!t||t.unlocked!=null)return fail('O‘quvchi topilmadi yoki muddatsiz Pro mavjud.')
  const id=pay70Id().slice(0,16)
- const r=await run(`INSERT OR IGNORE INTO sa71_web(id,owner,student,person,days,amount,state,created,terms,changed,provider,payer_phone) SELECT ?,?,?,?,?,?,'new',?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM sa4_block WHERE id=?) AND (SELECT count(*) FROM sa71_web WHERE owner=? AND created>?)<10`,id,uid,t.uid,t.person,b.days,amount,now,b.terms,now,provider,phone,t.uid,uid,now-86400000)
+ const ready=await one("SELECT id,link,aid FROM sa_bill81 WHERE owner=? AND days=? AND amount=? AND link IS NOT NULL AND created>? AND NOT EXISTS(SELECT 1 FROM sa71_web w WHERE w.link=sa_bill81.link) ORDER BY created DESC LIMIT 1",uid,b.days,amount,now-86400000)
+ if(b.bill&&b.bill!==ready?.id)return fail('Havola holati o‘zgargan. Sahifani yangilang.')
+ if(ready&&!link715(ready.link,'xolis'))return fail('Havola faol emas. Administratorga yozing.')
+ const r=await run(`INSERT OR IGNORE INTO sa71_web(id,owner,student,person,days,amount,state,created,terms,changed,provider,payer_phone,link,operator) SELECT ?,?,?,?,?,?,?,?,?,?,?,?,?,? WHERE NOT EXISTS(SELECT 1 FROM sa4_block WHERE id=?) AND (SELECT count(*) FROM sa71_web WHERE owner=? AND created>?)<10`,id,uid,t.uid,t.person,b.days,amount,ready?"linked":"new",now,b.terms,now,provider,phone,ready?.link??null,ready?.aid??null,t.uid,uid,now-86400000)
  if(!r.changes)return fail('Ochiq buyurtma mavjud yoki cheklov qo‘yilgan. Tarixni tekshiring.')
- xAlert71('🔔 Mijoz to‘lov havolasini kutmoqda.\nPAYNET Xolis · '+(b.days===90?'3 oy':'12 oy')+' · '+subPrice(amount)+'\nO‘quvchi #'+t.person+' · buyurtma '+id+'\nAdmin → PAYNET Xolis bo‘limida alohida hisob havolasini biriktiring.')
+ if(!ready)xAlert71('🔔 Mijoz to‘lov havolasini kutmoqda.\nPAYNET Xolis · '+(b.days===90?'3 oy':'12 oy')+' · '+subPrice(amount)+'\nO‘quvchi #'+t.person+' · buyurtma '+id+'\nAdmin → PAYNET Xolis bo‘limida alohida hisob havolasini biriktiring.')
  }else if(b.op!=='info')return reply(400,{})
  const cfg=await subConfig(),targets=(await xTargets71(uid)).map(t=>({person:t.person,ends:t.ends,permanent:t.unlocked!=null}))
  const orders=await query(`SELECT id,provider,person,days,amount,created,state,CASE WHEN state='linked' THEN link END AS link FROM sa71_web WHERE owner=? ORDER BY created DESC LIMIT 40`,uid)
  const methods=modes715()
  for(const o of orders)o.link=(o.provider==='xolis'&&methods.xolis)?link715(o.link,o.provider):''
- return reply(200,{ok:true,targets,orders,terms:xTerms71(),methods,live:methods.xolis,prices:[cfg.quarter,cfg.year]})
+ const bills=methods.xolis?(await query("SELECT id,days,amount,link FROM sa_bill81 WHERE owner=? AND created>? AND link IS NOT NULL AND NOT EXISTS(SELECT 1 FROM sa71_web w WHERE w.link=sa_bill81.link) ORDER BY created DESC",uid,now-86400000)).filter(o=>link715(o.link,'xolis')&&o.amount===(o.days===90?cfg.quarter:cfg.year)).map(({id,days})=>({id,days})):[]
+ return reply(200,{ok:true,targets,orders,bills,terms:xTerms71(),methods,live:methods.xolis,prices:[cfg.quarter,cfg.year]})
 }
 async function xAdmin71(uid,b){
  const now=Date.now()
@@ -367,7 +387,7 @@ async function xAdmin71(uid,b){
  if(!link)return xFail71('Xolis uchun ruxsat etilgan HTTPS hisob havolasini kiriting.')
 
 
- r=await one("UPDATE OR IGNORE sa71_web SET link=?,payer_phone=NULL,state='linked',operator=?,changed=? WHERE id=? AND state='new' RETURNING id,owner",link,uid,now,b.id)
+ r=await one("UPDATE OR IGNORE sa71_web SET link=?,payer_phone=NULL,state='linked',operator=?,changed=? WHERE id=? AND state='new' AND NOT EXISTS(SELECT 1 FROM sa_bill81 WHERE link=?) RETURNING id,owner",link,uid,now,b.id,link)
  if(r)xTell71(r.owner,'Buyurtma '+r.id+' yangilandi. Shaxsiy kabinetingizda «Yangilash»ni bosing.')
  }else if(b.op==='confirm'&&b.checked===true){
  const txn=String(b.txn||'').trim().toUpperCase()
@@ -525,6 +545,8 @@ export async function issue(){
  working=true
  try{
  await finalize()
+ await run('DELETE FROM sa_prompt81 WHERE expires<?',Date.now())
+ await run('DELETE FROM sa_bill81 WHERE created<?',Date.now()-helpTTL)
  await run('DELETE FROM sa_support_reply WHERE stamp<?',Date.now()-helpTTL)
  await run('DELETE FROM sa_support_draft WHERE expires<? AND last<?',Date.now(),Date.now()-60000)
  await subRemind().catch(()=>console.warn('Eslatmalar keyinroq tekshiriladi'))
@@ -593,6 +615,36 @@ const subBaseSql=alias=>`MAX(?,${subEnd(alias)})`
 const subDate=x=>new Date(x).toLocaleString('uz-UZ',{timeZone:'Asia/Tashkent',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})
 const subCount=topic=>run('INSERT INTO pro_counts VALUES(?,1) ON CONFLICT(topic) DO UPDATE SET n=n+1',topic)
 const helpSub={text:'💬 Administratorga yozish',callback_data:'support_write'}
+async function billPrompt81(cb){
+ const aid=String(cb.from.id),id=cb.data.slice(7)
+ if(!admin(aid))return {ok:true}
+ const row=await one('SELECT b.* FROM sa_bill81 b JOIN sa_support_reply s ON s.student=b.owner AND s.stamp=b.created WHERE b.id=? AND s.aid=? AND s.mid=? AND b.created>?',id,aid,cb.message.message_id,Date.now()-86400000)
+ if(!row||row.link)return msg66(aid,'Bu so‘rov eskirgan yoki havola allaqachon yuborilgan.')
+ if(!xReady71())return msg66(aid,'PAYNET Xolis faol emas. Render’da XOLIS_ENABLED, XOLIS_HOSTS va oferta sozlamalarini tekshiring.')
+ const p=await call('sendMessage',{chat_id:aid,text:'PAYNET Xolis · '+row.days+' kun · '+subPrice(row.amount)+'\nFoydalanuvchi ID · '+row.owner+'\n\nSumma va oluvchini tekshiring. Shu xabarga javob qilib 10 daqiqa ichida bitta HTTPS havola yuboring. Havola faqat shaxsiy kabinetda ochiladi.',reply_markup:{force_reply:true,input_field_placeholder:'https://…'}})
+ await run('INSERT INTO sa_prompt81(aid,mid,bill,expires) VALUES(?,?,?,?)',aid,p.message_id,id,Date.now()+600000)
+ return {ok:true}
+}
+async function billReply81(uid,m){
+ const mid=m.reply_to_message?.message_id
+ if(!Number.isSafeInteger(mid))return null
+ const row=await one('SELECT b.*,p.expires FROM sa_prompt81 p JOIN sa_bill81 b ON b.id=p.bill WHERE p.aid=? AND p.mid=?',uid,mid)
+ if(!row)return null
+ const note=text=>msg66(uid,text)
+ if(row.link)return note('Bu so‘rovga havola avval yuborilgan.')
+ if(row.expires<Date.now()||row.created<Date.now()-86400000)return note('Javob muddati tugadi. So‘rov tugmasini qayta bosing.')
+ const raw=m.text?.trim()||''
+ const link=/^https:\/\/[^\s\\]+$/i.test(raw)?link715(raw,'xolis'):''
+ if(!link||!xReady71())return note('Yuborilmadi. XOLIS_HOSTS ro‘yxatidagi PAYNET Xolis HTTPS havolasini shu xabarga javob qilib yuboring.')
+ const c=await subConfig()
+ if(row.amount!==(row.days===90?c.quarter:c.year))return note('Tarif narxi o‘zgargan. Yangi so‘rov kerak.')
+ const a=await run("UPDATE OR IGNORE sa_bill81 SET link=?,aid=? WHERE id=? AND link IS NULL AND NOT EXISTS(SELECT 1 FROM sa71_web WHERE link=?)",link,uid,row.id,link)
+ if(!a.changes)return note('Bu havola yoki so‘rov avval ishlatilgan.')
+ await run("UPDATE OR IGNORE sa71_web SET link=?,operator=?,changed=?,state='linked' WHERE owner=? AND student=? AND state='new' AND provider='xolis' AND terms=? AND days=? AND amount=?",link,uid,Date.now(),row.owner,row.owner,xTerms71(),row.days,row.amount)
+ let notified=true
+ try{await call('sendMessage',{chat_id:row.owner,text:'✅ To‘lov havolangiz saytdagi shaxsiy kabinetingizda tayyor.'})}catch{notified=false}
+ return note('✅ Havola shaxsiy kabinetga joylandi. ID · '+row.owner+' · '+subPrice(row.amount)+(notified?'':'\nTelegram xabarnomasi yetkazilmadi.'))
+}
 const phone80=new Map()
 const stopPhone80='❌ Bekor qilish'
 function clearPhone80(uid,s){
@@ -637,8 +689,10 @@ async function linkRequest80(uid,data,s=phone80.get(uid)){
  const now=Date.now(),menu=[[helpSub],[{text:'‹ Barcha savollar',callback_data:'sub_menu'}]]
  const claim=await run('INSERT INTO sa_link80(uid,stamp) VALUES(?,?) ON CONFLICT(uid) DO UPDATE SET stamp=excluded.stamp WHERE sa_link80.stamp<=?',uid,now,now-60000)
  if(!claim.changes)return msg66(uid,'So‘rovingiz qayta yuborilmadi. Oldingi xabarni tekshiring yoki bir daqiqadan so‘ng qayta urinib ko‘ring.',menu)
+ const bill=pay70Id().slice(0,16)
+ await run("INSERT INTO sa_bill81(id,owner,days,amount,created) VALUES(?,?,?,?,?)",bill,uid,data.split('_')[1]==='3'?90:365,Number(data.split('_')[2]),now)
  const results=await Promise.allSettled([...new Set(admins)].map(async aid=>{
- const sent=await call('sendMessage',{chat_id:aid,text:'🔔 To‘lov havolasi so‘rovi\nPro · '+pick.text+'\nFoydalanuvchi ID · '+uid+'\nTelefon · '+s.number+'\n\n⏳ Foydalanuvchi to‘lov havolasini kutmoqda.\nJavob berish uchun shu xabarga Reply bosing.'})
+ const sent=await call('sendMessage',{chat_id:aid,text:'🔔 To‘lov havolasi so‘rovi\nPro · '+pick.text+'\nFoydalanuvchi ID · '+uid+'\nTelefon · '+s.number+'\n\n⏳ Foydalanuvchi to‘lov havolasini kutmoqda.\nHavolani faqat quyidagi tugma orqali shaxsiy kabinetga joylang.',reply_markup:{inline_keyboard:[[{text:'TO‘LOV HAVOLASINI YUBORISH',callback_data:'bill81_'+bill}]]}})
  await run('INSERT OR REPLACE INTO sa_support_reply(aid,mid,student,stamp) VALUES(?,?,?,?)',aid,sent.message_id,uid,now)
  }))
  if(!results.some(r=>r.status==='fulfilled')){
@@ -646,7 +700,7 @@ async function linkRequest80(uid,data,s=phone80.get(uid)){
  return msg66(uid,'So‘rov yetkazilgani tasdiqlanmadi. Qayta urinib ko‘ring yoki administratorga yozing.',[[pick],[helpSub],back])
  }
  clearPhone80(uid,s)
- return msg66(uid,'✅ '+pick.text+'\nSo‘rovingiz administratorga yuborildi.\n\n⏳ Iltimos, to‘lov havolasini kuting. Administrator shu chatda javob beradi.',menu)
+ return msg66(uid,'✅ '+pick.text+'\nSo‘rovingiz administratorga yuborildi.\n\n⏳ Havola shaxsiy kabinetingizga joylanganda shu chatda xabar olasiz.',menu)
 }
 async function subHelp(uid,i=-1){
  const c=await subConfig(),question=Number.isInteger(i)&&i>0&&i<6
@@ -934,7 +988,7 @@ async function handleUpdate(req,reply){
  if(m?.chat?.type==='private'&&m.chat.id===m.from?.id&&!m.from?.is_bot&&(m.successful_payment||m.refunded_payment)){if(await pay70Message(m))return reply(200,{ok:true})}
  if(iq?.id&&iq.from&&!iq.from.is_bot)return reply(200,inline79(iq))
  if(cb){
- if(!/^(?:try69|iq66_v(?:[a-f0-9]{12}|z[1-9a-f][a-f0-9]{10})_[0-2]_[0-2]|iq65_[a-f0-9]{12}_[0-3]_[0-2]|support_write|link80(?:_(?:(?:3|12)_[0-9]{1,12}|cancel)(?:_[a-f0-9]{12})?)?|sub_[0-5]|sub_menu|(?:erase64|confirm64|cancel64)_[0-9]+)$/.test(cb.data)||cb.message?.chat?.type!=='private'||cb.message.chat.id!==cb.from?.id||cb.from.is_bot)return reply(200,{ok:true})
+ if(!/^(?:try69|iq66_v(?:[a-f0-9]{12}|z[1-9a-f][a-f0-9]{10})_[0-2]_[0-2]|iq65_[a-f0-9]{12}_[0-3]_[0-2]|support_write|bill81_[a-f0-9]{16}|link80(?:_(?:(?:3|12)_[0-9]{1,12}|cancel)(?:_[a-f0-9]{12})?)?|sub_[0-5]|sub_menu|(?:erase64|confirm64|cancel64)_[0-9]+)$/.test(cb.data)||cb.message?.chat?.type!=='private'||cb.message.chat.id!==cb.from?.id||cb.from.is_bot)return reply(200,{ok:true})
  }else if(m?.chat?.type!=='private'||m.from?.is_bot||m.chat.id!==m.from?.id||!Number.isSafeInteger(m.from?.id))return reply(200,{ok:true})
  const accepted=await run('INSERT OR IGNORE INTO received VALUES(?,?)',id,Date.now())
  if(!accepted.changes)return reply(200,{ok:true})
@@ -950,12 +1004,18 @@ async function handleUpdate(req,reply){
  const text=mode==='erase64'?'Javobni o‘quvchining Mini App va Telegram chatidan o‘chiraymi?':mode==='cancel64'?'O‘chirish bekor qilindi.':await erase74(+str,aid,true)
  return reply(200,{method:'sendMessage',chat_id:aid,text,...(mode==='erase64'?{reply_markup:{inline_keyboard:[[{text:'Ha, o‘chirish',callback_data:'confirm64_'+str},{text:'Bekor qilish',callback_data:'cancel64_'+str}]]}}:{})})
  }
+ if(cb.data.startsWith('bill81_'))return reply(200,await billPrompt81(cb))
  if(cb.data.startsWith('link80'))return reply(200,await linkRequest80(String(cb.from.id),cb.data))
  if(cb.data.startsWith('sub_'))return reply(200,await subHelp(String(cb.from.id),Number(cb.data.slice(4))))
  return reply(200,await supportMessage(String(cb.from.id),null,'write'))
  }
  const cmd=m.text?.trim().split(/[ @\n]/)[0]
  const uid=String(m.chat.id)
+ if(admin(uid)&&m.reply_to_message){
+ const result81=await billReply81(uid,m)
+ if(result81)return reply(200,result81)
+ if(/https?:/i.test(m.text||m.caption||'')&&m.reply_to_message.reply_markup?.inline_keyboard?.flat().some(x=>x.callback_data?.startsWith('bill81_')))return reply(200,msg66(uid,'Havola yuborilmadi. So‘rov ostidagi tugmani bosing.'))
+ }
  if(m.contact)return reply(200,await gotPhone80(uid,m))
  if(m.text===stopPhone80||cmd==='/bekor'&&phone80.has(uid))return reply(200,endPhone80(uid,'So‘rov bekor qilindi.'))
  if(cmd==='/webcode')return reply(200,await xCode71(uid))
@@ -1523,7 +1583,7 @@ export const server=http.createServer(async(req,res)=>{
  }
  if(path==='/pro'&&req.method==='GET'){
  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
- return reply(200,read('web71.html').replace('</form>','</form><p><a href="/oferta" target="_blank" rel="noopener">Ommaviy oferta</a></p>'),true)
+ return reply(200,page81(read('web71.html')).replace('</form>','</form><p><a href="/oferta" target="_blank" rel="noopener">Ommaviy oferta</a></p>'),true)
  }
  if(path==='/web71')return await xWeb71(req,reply)
  if(path==='/health'&&req.method==='GET')return reply(200,{ok:true})
