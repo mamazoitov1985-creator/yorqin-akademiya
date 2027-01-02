@@ -313,25 +313,125 @@ const xTell71=(uid,text)=>{void call('sendMessage',{chat_id:uid,text}).catch(()=
 const xAlert71=text=>admins.forEach(a=>xTell71(a,text))
 let xRate71=0
 setInterval(()=>{xRate71=0},60000).unref()
-function page81(h){
- return h.replace("if(session)act('info')",`const open82=location.hash.startsWith('#open=')
+function page84(){
+ return String.raw`<!doctype html><html lang="uz"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Singapur Akademiya · Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#19264a;font:16px/1.5 system-ui,sans-serif}main{max-width:780px;margin:auto;padding:24px 16px}header,article,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:24px}header b{font-size:19px;letter-spacing:-.6px}header i{background:#5946cf;color:white;padding:8px;border-radius:12px;font-style:normal;margin-right:6px}section{background:white;padding:clamp(16px,4vw,32px);border:1px solid #dfe4ef;border-radius:22px;margin-bottom:18px}h1,h2,p{margin:0 0 14px}h1{font-size:clamp(25px,5vw,36px);letter-spacing:-1px;line-height:1.2}h2{font-size:20px}small,p{color:#526284}small{display:block}button,input,select,.pay{font:inherit;min-height:46px;padding:10px 15px;border:1px solid #ccd4e6;border-radius:12px;max-width:100%}button,.pay{cursor:pointer;background:#5946cf;color:white;border:0;font-weight:650;text-decoration:none}button:disabled{opacity:.55}button.soft{background:#ebeafa;color:#4335a1}input,select{width:100%;background:transparent;color:inherit;margin:8px 0 14px}input[type=checkbox]{width:20px;min-height:20px;margin:0;vertical-align:middle}label{display:block;margin-bottom:12px}a{color:#5641ce}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.plans button{padding:20px;text-align:left;background:#134e61}.plans button:last-child{background:#5142bb}.plans strong{display:block;font-size:24px}article{padding:18px 0;border-top:1px solid #dfe4ef;overflow-wrap:anywhere}article div{max-width:100%}#msg:not(:empty){background:#fff0d8;color:#813e10;padding:12px;border-radius:12px;margin-bottom:12px}code{font-size:14px}#login{max-width:510px;margin:8vh auto}#login button{width:100%}footer{font-size:14px;text-align:center}
+@media(prefers-color-scheme:dark){body{background:#101529;color:#f3f5ff}section,select,option{background:#1c2541;color:white;border-color:#344162}small,p{color:#bfcae4}a{color:#b5aaff}}
+
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.ways button{background:transparent;color:inherit;border:2px solid #8799b957;text-align:left;padding:14px 10px}.ways button[aria-pressed=true]{background:#e2f8ee;color:#075744;border-color:#119467}.ways #click[aria-pressed=true]{background:#e6f3ff;color:#084b99;border-color:#237ee3}.ways small{color:inherit;font-weight:400}.ways button:disabled{cursor:default}#hint,article small{font-size:14px}#hint{min-height:42px}article div{flex:1 1 230px}#orders article:first-child{margin-top:12px}.plans{margin:20px 0 12px}.pay{display:inline-block}#phoneBox{border-left:3px solid #237ee3;padding-left:12px}input[type=checkbox]{accent-color:#5946cf}button:focus-visible{outline:3px solid #ea9d17;outline-offset:2px}
+#pay84{display:block;box-sizing:border-box;text-align:center;line-height:1.5}#pay84[hidden],#ask80[hidden]{display:none}#pay84,#ask80{width:100%;margin:6px 0 15px;background:#006c57;letter-spacing:.3px;font-size:15px}#tariff80[hidden]{display:none}#orders small{font-size:14px;line-height:1.6}#orders article{border-radius:12px;padding:15px 10px}#orders article:first-child{background:#00896d0e}</style><main><header><b><i>SA</i> Singapur Akademiya</b><button id="exit" class="soft" hidden>Chiqish</button></header>
+<div id="msg" role="status"></div><section id="login"><h1>Pro obunasini boshqarish</h1><p>O‘quvchi yoki unga bog‘langan ota-ona hisobidan botga <b>/webcode</b> yuboring. Faqat o‘z kodingizni kiriting.</p><form id="entry"><label>Bir martalik kod<input required maxlength="16" autocomplete="one-time-code" placeholder="16 belgili kod" id="code"></label><button>Kirish</button></form><small>Kod 10 daqiqa amal qiladi. Uni boshqalarga bermang.</small></section>
+<div id="account"></div><footer>Yordam uchun botda /paysupport buyrug‘ini yuboring.</footer></main>
+<script>
+const $=id=>document.getElementById(id),money=n=>Number(n).toLocaleString('uz-UZ')+' so‘m',date=n=>new Date(n).toLocaleDateString('uz-UZ',{timeZone:'Asia/Tashkent'}),labels={new:'Sizga tez orada to‘lov havolasi yuboriladi. Shu sahifadagi «Yangilash»ni bosing.',linked:'To‘lovga tayyor',review:'Tushum tekshirilmoqda',paid:'Tasdiqlangan',cancelled:'Bekor qilingan',declined:'Rad etilgan'}
+let session=sessionStorage.getItem('sa71')||'',busy=false
+function clearSession(){session='';sessionStorage.removeItem('sa71');$('login').hidden=false;$('exit').hidden=true;$('account').replaceChildren();$('entry').reset()}
+async function act(op,params={}){
+ if(busy)return;busy=true;$('msg').textContent='Kuting…'
+ try{
+ const r=await fetch('/web71',{method:'POST',headers:{'Content-Type':'application/json','X-Web-Session':session},body:JSON.stringify({op,...params})})
+ if(r.status===401){clearSession();throw Error('Kirish muddati tugadi. Yangi kod oling.')}
+ if(!r.ok)throw Error('Ulanishni tekshiring va birozdan so‘ng yangilang.')
+ const data=await r.json();if(!data.ok)throw Error(data.error)
+ $('msg').textContent=''
+ if(op==='logout')return clearSession()
+ if(op==='login'){session=data.session;sessionStorage.setItem('sa71',session);$('entry').reset();busy=false;return act('info')}
+ draw(data,params.person||$('student')?.value)
+ if(op==='create')($('pay84')&&!$('pay84').hidden?$('pay84'):$('orders')).scrollIntoView({block:'center'})
+ }catch(e){$('msg').textContent=e.message;window.scrollTo(0,0)}finally{busy=false}
+}
+$('entry').onsubmit=e=>{e.preventDefault();act('login',{code:$('code').value})}
+$('exit').onclick=()=>act('logout')
+function draw(d,selected){
+ $('login').hidden=true;$('exit').hidden=false
+ const box=$('account'),students=d.targets.filter(t=>!t.permanent)
+ box.innerHTML='<section><h1>Pro obunasi</h1>'+d.targets.map(t=>'<p>O‘quvchi #'+Number(t.person)+' · '+(t.permanent?'Muddatsiz Pro':t.ends>Date.now()?'Pro '+date(t.ends)+' gacha':'Bepul')+'</p>').join('')+(!d.targets.length?'<p>O‘quvchi topilmadi. Mini App’da profilni oching yoki oilaviy bog‘lanishni tasdiqlang.</p>':'')+
+ (!d.live?'<p>Yangi buyurtmalar vaqtincha yopiq.</p>':!students.length?'':'<label>Pro oluvchi<select id="student">'+students.map(t=>'<option value="'+Number(t.person)+'">O‘quvchi #'+Number(t.person)+'</option>').join('')+'</select></label><p>Pro testlar, mantiqiy mashqlar va Singapore Math. Muddat faol obuna oxiridan uzayadi. Avtomatik pul yechilmaydi.</p><h2>PAYNET Xolis</h2><p id="hint84">Tarifni tanlang. Administrator hisobni tayyorlagach, «Buyurtmalar» bo‘limida «Yangilash»ni bosing.</p><label><input id="agree" type="checkbox"> Voyaga yetgan to‘lovchiman va <a id="terms" target="_blank" rel="noopener noreferrer">oferta shartlariga</a> roziman.</label><a id="pay84" class="pay" hidden target="_blank" rel="noopener noreferrer">PAYNET Xolis orqali to‘lash ↗</a><button id="ask80" type="button" aria-expanded="false" aria-controls="tariff80">TARIFNI TANLASH</button><div id="tariff80" hidden><div class="plans" id="plans"></div></div><small>To‘lashdan oldin oluvchi va summani tekshiring. Agar to‘lagan bo‘lsangiz, qayta to‘lamang.</small>')+'</section><section><div class="line"><h2>Buyurtmalar</h2><button class="soft" id="reload">Yangilash</button></div><div id="orders"></div></section>'
+ if(d.bills?.length&&$('plans')){
+ const banner=document.createElement('p')
+ banner.style.cssText='background:#d8f8ea;color:#084734;padding:14px;border-radius:12px;font-weight:700'
+ banner.textContent='PAYNET Xolis havolasi tayyor. O‘quvchini tanlang va oferta bilan tanishing. Rozilik bildirgach, tayyor tarifni tasdiqlang.'
+ banner.id='notice84';$('ask80').before(banner)
+ $('ask80').hidden=true
+ $('tariff80').hidden=false
+ }
+ $('reload').onclick=()=>act('info')
+ if($('plans')){
+ $('terms').href=d.terms
+ $('ask80').onclick=()=>{const t=$('tariff80');t.hidden=!t.hidden;$('ask80').setAttribute('aria-expanded',String(!t.hidden));if(!t.hidden)t.scrollIntoView({block:'nearest'})}
+ const provider='xolis'
+ ;[90,365].forEach((days,i)=>{
+
+ const btn=document.createElement('button')
+ btn.innerHTML=(days===90?'3 oy':'12 oy')+' · '+days+' kun<strong>'+money(d.prices[i])+'</strong>Havolani so‘rash →'
+ const bill=d.bills?.find(x=>x.days===days)
+ if(bill)btn.innerHTML=btn.innerHTML.replace('Havolani so‘rash →','Tayyor havolani ochish →')
+ btn.onclick=()=>{
+ const extra=bill?{bill:bill.id}:{}
+
+ if(!$('agree').checked){alert('Avval oferta bilan tanishing va rozilikni belgilang.');return}
+ const person=Number($('student').value)
+ if(confirm('O‘quvchi #'+person+' · '+days+' kun · '+money(d.prices[i])+' · '+'PAYNET Xolis'+'\nBuyurtma yaratasizmi? Hozir pul yechilmaydi.'))act('create',{person,provider,days,amount:d.prices[i],terms:d.terms,agree:true,...extra})
+ }
+ $('plans').append(btn)
+ })
+ }
+ if($('student')){
+ const choose=$('student'),hint=$('hint84'),pay=$('pay84'),ask=$('ask80'),terms=$('agree').parentElement,notice=$('notice84')
+ const initial=hint.textContent
+ if(students.some(t=>Number(t.person)===Number(selected)))choose.value=String(selected)
+ else{
+ const ready=d.orders.find(o=>o.state==='linked'&&o.link&&students.some(t=>Number(t.person)===Number(o.person)))
+ if(ready)choose.value=String(ready.person)
+ }
+ function syncPayment(){
+ const order=d.orders.find(o=>Number(o.person)===Number(choose.value)&&['new','linked','review'].includes(o.state))
+ const ready=order?.state==='linked'&&order.provider==='xolis'&&!!order.link
+ pay.hidden=!ready
+ pay.removeAttribute('href')
+ if(ready)pay.href=order.link
+ terms.hidden=!!order
+ if(notice)notice.hidden=!!order
+ $('agree').checked=false
+ ask.hidden=!!order||!!notice
+ ask.setAttribute('aria-expanded','false')
+ $('tariff80').hidden=!!order||!notice
+ hint.textContent=ready?'O‘quvchi #'+order.person+' · '+order.days+' kun · '+money(order.amount)+'. To‘lovdan so‘ng «Buyurtmalar» bo‘limida «To‘ladim»ni bosing.':order?.state==='review'?'To‘lov tekshirilmoqda. Qayta to‘lamang.':order?.state==='linked'?'Havola vaqtincha yopiq.':order?'Hisob tayyorlanmoqda. «Yangilash»ni bosing.':notice?'Tayyor tarifni tanlang.':initial
+ }
+ choose.onchange=syncPayment
+ syncPayment()
+ }
+ if(!d.orders.length)$('orders').textContent='Hali buyurtma yo‘q.'
+ for(const o of d.orders){
+ const row=document.createElement('article'),desc=document.createElement('div')
+ const method=o.provider==='xolis'?'PAYNET Xolis':'Avvalgi buyurtma';desc.textContent=method+' · #'+o.person+' · '+o.days+' kun · '+money(o.amount)
+ for(const s of [labels[o.state],date(o.created)+' · '+o.id]){const t=document.createElement('small');t.textContent=s;desc.append(t)}
+ if(o.state==='linked'||o.state==='review'){
+ const msg=document.createElement('small')
+ msg.textContent=o.state==='review'?'To‘lov haqida xabaringiz olindi. Qayta to‘lamang.':o.link?'To‘lovdan keyin bu yerga qayting.':'Havola vaqtincha yopiq. To‘lagan bo‘lsangiz, qayta to‘lamang.'
+ desc.append(msg)}
+ row.append(desc)
+ if(o.link&&$('student')&&students.some(t=>Number(t.person)===Number(o.person))){
+ const show=document.createElement('button');show.className='soft';show.textContent='Hisobni ko‘rish'
+ show.onclick=()=>{$('student').value=String(o.person);$('student').onchange();$('pay84').scrollIntoView({block:'center'});$('pay84').focus()};row.append(show)
+ }else if(o.link){const a=document.createElement('a');a.href=o.link;a.textContent=method+' orqali to‘lash ↗';a.target='_blank';a.rel='noopener noreferrer';a.className='pay';row.append(a)}
+ if(['new','linked'].includes(o.state)){
+ const b=document.createElement('button');b.className='soft';b.textContent=o.state==='new'?'Bekor qilish':'To‘ladim'
+ b.onclick=()=>{if(confirm(o.state==='new'?'Buyurtmani bekor qilasizmi?':'Tushum admin tomonidan tekshiriladi. To‘lovni amalga oshirdingizmi?'))act(o.state==='new'?'cancel':'reported',{id:o.id})};row.append(b)}
+ $('orders').append(row)
+ }
+}
+const open82=location.hash.startsWith('#open=')
 if(open82){
  const code=location.hash.slice(6)
  history.replaceState(null,'',location.pathname)
  clearSession()
  if(/^[A-F0-9]{64}$/.test(code))act('login',{code})
  else $('msg').textContent='Kirish havolasi xato. Botga /webcode yuboring.'
-}else if(session)act('info')`).replace(" $('reload').onclick", ` if(d.bills?.length&&$('plans')){
- const banner=document.createElement('p')
- banner.style.cssText='background:#d8f8ea;color:#084734;padding:14px;border-radius:12px;font-weight:700'
- banner.textContent='PAYNET Xolis havolasi tayyor. O‘quvchini tanlang va oferta bilan tanishing. Rozilik bildirgach, tayyor tarifni tasdiqlang.'
- $('ask80').before(banner)
- $('ask80').hidden=true
- $('tariff80').hidden=false
- }
- $('reload').onclick`).replace(" btn.onclick=()=>{", ` const bill=d.bills?.find(x=>x.days===days)
- if(bill)btn.innerHTML=btn.innerHTML.replace('Havolani so‘rash →','Tayyor havolani ochish →')
- btn.onclick=()=>{`).replace("const extra={}","const extra=bill?{bill:bill.id}:{}")
+}else if(session)act('info')
+</script></html>
+`
 }
 async function xWeb71(req,reply){
  if(req.method!=='POST'||req.headers.origin!==url||req.headers['content-type']!=='application/json')return reply(403,{})
@@ -1597,7 +1697,7 @@ export const server=http.createServer(async(req,res)=>{
  }
  if(path==='/pro'&&req.method==='GET'){
  res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'")
- return reply(200,page81(read('web71.html')).replace('</form>','</form><p><a href="/oferta" target="_blank" rel="noopener">Ommaviy oferta</a></p>'),true)
+ return reply(200,page84().replace('</form>','</form><p><a href="/oferta" target="_blank" rel="noopener">Ommaviy oferta</a></p>'),true)
  }
  if(path==='/web71')return await xWeb71(req,reply)
  if(path==='/health'&&req.method==='GET')return reply(200,{ok:true})
